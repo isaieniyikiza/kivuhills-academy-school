@@ -1,0 +1,15 @@
+========================================
+DATE: 2026-11-25 12:33:58
+STUDENT ID: 22
+STUDENT NAME: sally
+STUDENT CODE: NYCYN001
+ASSESSMENT ID: 12
+ASSESSMENT NAME: machine runnig
+TOTAL MARKS: 0 / 10 (0%)
+CORRECT ANSWERS: 0/2 (5 Marks per question)
+----------------------------------------
+DETAILED ANSWERS:
+  Question 29: Selected Option 0
+  Question 30: Selected Option 0
+========================================
+

@@ -1,0 +1,13 @@
+========================================
+DATE: 2026-08-14 12:07:36
+STUDENT ID: 4
+STUDENT NAME: emmy
+STUDENT CODE: NYCYN004
+ASSESSMENT ID: 3
+ASSESSMENT NAME: English
+SCORE: 0%
+CORRECT ANSWERS: 0/0
+----------------------------------------
+DETAILED ANSWERS:
+========================================
+

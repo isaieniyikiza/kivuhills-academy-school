@@ -1,0 +1,4 @@
+"Student ID","Student Name",Gender,Status,Reason,Date,Time,Class,Teacher
+1,sally,Female,absent,,2026-08-30,14:44:00,S1,sally
+2,isaac,Male,present,,2026-08-30,14:44:00,S1,sally
+3,"ihozo kellen",Male,present,,2026-08-30,14:44:00,S1,sally

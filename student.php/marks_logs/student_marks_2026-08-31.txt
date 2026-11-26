@@ -1,0 +1,32 @@
+========================================
+DATE: 2026-08-31 22:18:18
+STUDENT ID: 27
+STUDENT NAME: isaie
+STUDENT CODE: NYCYN006
+ASSESSMENT ID: 11
+ASSESSMENT NAME: history assesment
+TOTAL MARKS: 0 / 15 (0%)
+CORRECT ANSWERS: 0/3 (5 Marks per question)
+----------------------------------------
+DETAILED ANSWERS:
+  Question 26: Selected Option 0
+  Question 27: Selected Option 0
+  Question 28: Selected Option 0
+========================================
+
+========================================
+DATE: 2026-08-31 22:22:37
+STUDENT ID: 26
+STUDENT NAME: keza
+STUDENT CODE: NYCYN005
+ASSESSMENT ID: 11
+ASSESSMENT NAME: history assesment
+TOTAL MARKS: 0 / 15 (0%)
+CORRECT ANSWERS: 0/3 (5 Marks per question)
+----------------------------------------
+DETAILED ANSWERS:
+  Question 26: Selected Option 0
+  Question 27: Selected Option 0
+  Question 28: Selected Option 0
+========================================
+

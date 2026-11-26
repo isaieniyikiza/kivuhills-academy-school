@@ -1,0 +1,16 @@
+========================================
+DATE: 2026-08-24 17:18:33
+STUDENT ID: 5
+STUDENT NAME: kamali
+STUDENT CODE: NYCYN005
+ASSESSMENT ID: 8
+ASSESSMENT NAME: mathematical assesment
+TOTAL MARKS: 5 / 15 (33%)
+CORRECT ANSWERS: 1/3 (5 Marks per question)
+----------------------------------------
+DETAILED ANSWERS:
+  Question 14: Selected Option 1
+  Question 15: Selected Option 0
+  Question 16: Selected Option 0
+========================================
+

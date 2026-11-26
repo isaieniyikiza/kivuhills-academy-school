@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="/nyacyina/icon/image.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUNERA — Unwind Gently.</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Plus Jakarta Sans & Inter Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(155deg, #b8b3de 0%, #cfc3e6 38%, #e5cedf 68%, #d7c3df 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Full-bleed dreamy outer backdrop canvas */
+    #outer-backdrop-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      filter: blur(8px) saturate(1.06);
+      transform: scale(1.03);
+    }
+
+    /* Main Glassmorphic Viewport Frame */
+    .lunera-frame {
+      position: relative;
+      z-index: 10;
+      width: min(92vw, 1340px);
+      min-height: min(86vh, 840px);
+      margin: 24px auto;
+      border-radius: 28px;
+      border: 1.5px solid rgba(255, 255, 255, 0.52);
+      box-shadow:
+        0 32px 80px rgba(72, 56, 112, 0.25),
+        0 4px 20px rgba(255, 255, 255, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #9194cf 0%, #aba6da 34%, #cbb6df 56%, #e7cfc8 72%, #b9a4cb 100%);
+    }
+
+    /* Inner Procedural Meadow Landscape Canvas */
+    #inner-meadow-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Subtle atmospheric light bloom behind the device */
+    .hero-ambient-bloom {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      transform: translate(-50%, -50%);
+      width: 540px;
+      height: 360px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(255, 224, 212, 0.55) 0%,
+        rgba(232, 194, 232, 0.28) 42%,
+        rgba(165, 155, 220, 0) 75%
+      );
+      filter: blur(26px);
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    /* Glassmorphic Surfaces */
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .glass-widget {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.20) 0%,
+        rgba(255, 255, 255, 0.10) 100%
+      );
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        0 18px 40px rgba(74, 58, 108, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      border-radius: 22px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-widget:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.52);
+      box-shadow:
+        0 24px 48px rgba(74, 58, 108, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Hero Typography */
+    .hero-headline {
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.03;
+      text-shadow: 0 8px 28px rgba(84, 69, 126, 0.22);
+    }
+
+    /* Floating Pebble Device Animation */
+    @keyframes pebbleFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-9px) rotate(0.4deg);
+      }
+    }
+
+    .pebble-wrapper {
+      animation: pebbleFloat 6.5s ease-in-out infinite;
+      cursor: pointer;
+      user-select: none;
+      transition: filter 0.4s ease;
+    }
+
+    .pebble-wrapper:hover {
+      filter: drop-shadow(0 24px 42px rgba(255, 224, 215, 0.42));
+    }
+
+    /* Glowing LED Ring Pulse */
+    @keyframes ringBreathCalm {
+      0%, 100% { opacity: 0.88; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.95)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 15px rgba(255, 232, 240, 1)); }
+    }
+
+    @keyframes ringBreathDeep {
+      0%, 100% { opacity: 0.72; filter: drop-shadow(0 0 10px rgba(210, 225, 255, 0.9)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 20px rgba(255, 210, 235, 1)); }
+    }
+
+    .led-ring-glow {
+      animation: ringBreathCalm 4.5s ease-in-out infinite;
+    }
+
+    .mode-deep .led-ring-glow {
+      animation: ringBreathDeep 3.2s ease-in-out infinite;
+    }
+
+    /* Lotus Petals Subtle Rotation */
+    @keyframes lotusPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.04) rotate(3deg); }
+    }
+
+    .lotus-svg {
+      animation: lotusPulse 7s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    /* Bottom Starburst Flare */
+    .horizon-flare {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .horizon-flare::before {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.35) 45%, rgba(255,255,255,0) 75%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.9);
+    }
+
+    .horizon-flare::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 12px #ffffff, 0 0 24px #ffffff;
+    }
+
+    /* Nav link subtle underline */
+    .nav-item {
+      position: relative;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      width: 0;
+      height: 1.5px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 2px;
+      transform: translateX(-50%);
+      transition: width 0.25s ease;
+    }
+    .nav-item:hover::after,
+    .nav-item.active::after {
+      width: 18px;
+    }
+
+    /* Custom Modal Transition */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-white/30 selection:text-white">
+
+  <!-- Outer Soft-Focus Dreamy Meadow Backdrop -->
+  <canvas id="outer-backdrop-canvas"></canvas>
+
+  <!-- Main Glassmorphic Landing Page Viewport Frame -->
+  <main id="lunera-viewport" class="lunera-frame">
+    <!-- High-Detail Procedural Meadow & Golden-Hour Hillside Landscape -->
+    <canvas id="inner-meadow-canvas"></canvas>
+
+    <!-- Warm Ethereal Backlight Behind the Pebble Device -->
+    <div id="hero-bloom" class="hero-ambient-bloom"></div>
+
+    <!-- 1. TOP NAVIGATION BAR -->
+    <header class="relative z-20 flex items-center justify-between px-6 sm:px-10 lg:px-12 pt-6 sm:pt-8">
+      <!-- Brand Wordmark -->
+      <a href="#top" onclick="resetExperience(event)" class="text-white font-medium text-[15px] sm:text-[17px] tracking-[0.14em] uppercase hover:opacity-90 transition-opacity">
+        LUNERA
+      </a>
+
+      <!-- Center Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 lg:gap-9 text-[13px] font-normal text-white/90">
+        <button type="button" onclick="openInfoModal('how-it-works', this)" class="nav-item hover:text-white cursor-pointer">How It Works</button>
+        <button type="button" onclick="openInfoModal('features', this)" class="nav-item hover:text-white cursor-pointer">Features</button>
+        <button type="button" onclick="openInfoModal('womens-wellness', this)" class="nav-item hover:text-white cursor-pointer">Women's Wellness</button>
+        <button type="button" onclick="openInfoModal('science', this)" class="nav-item hover:text-white cursor-pointer">Science</button>
+        <button type="button" onclick="openInfoModal('journal', this)" class="nav-item hover:text-white cursor-pointer">Journal</button>
+      </nav>
+
+      <!-- Right Action Pill & Mobile Menu Trigger -->
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="openInfoModal('explore')"
+          class="glass-pill px-5 py-2.5 rounded-full text-[12.5px] font-medium text-white/95 hover:bg-white/25 hover:border-white/55 transition-all duration-300 cursor-pointer shadow-sm"
+        >
+          Explore Lunera
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. MAIN HERO STAGE (3-Column Responsive Layout) -->
+    <section class="relative z-20 flex-1 grid grid-cols-1 lg:grid-cols-12 items-center px-6 sm:px-10 lg:px-12 py-4 lg:py-0 gap-6 lg:gap-2">
+
+      <!-- Left Column: Pill Badge + Large Hero Headline -->
+      <div class="lg:col-span-4 flex flex-col items-start justify-center lg:-mt-8">
+        <div class="glass-pill inline-flex items-center px-3.5 py-1.5 rounded-full mb-5 sm:mb-6">
+          <span class="text-[9.5px] sm:text-[10px] font-medium tracking-[0.09em] uppercase text-white/95">
+            SLEEP TECHNOLOGY DESIGNED FOR WOMEN
+          </span>
+        </div>
+
+        <h1 class="hero-headline text-[54px] sm:text-[68px] xl:text-[78px] text-white">
+          Unwind<br />
+          Gently.
+        </h1>
+
+        <!-- Subtle interactive mode feedback pill (appears on pebble tap) -->
+        <div id="device-status-pill" class="mt-5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-[11px] text-white/85 opacity-0 transition-opacity duration-500">
+          <span id="status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
+          <span id="status-text">Warm Dusk Resonance • 432Hz</span>
+        </div>
+      </div>
+
+      <!-- Center Column: Photorealistic 3D Pebble Device Render -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-center relative my-2 lg:my-0">
+        <div
+          id="lunera-pebble"
+          onclick="cycleDeviceMode()"
+          role="button"
+          tabindex="0"
+          aria-label="Lunera Sleep Pebble Device - Click to toggle calming light rhythm"
+          onkeydown="if(event.key==='Enter'||event.key===' ') cycleDeviceMode()"
+          class="pebble-wrapper relative w-[290px] sm:w-[370px] xl:w-[420px] aspect-[1.38/1] flex items-center justify-center group"
+        >
+          <!-- High-Precision Vector + Layered Lighting 3D Pebble Render -->
+          <svg viewBox="0 0 520 380" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Soft shadow underneath pebble -->
+              <radialGradient id="pebbleDropShadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#3c2d5e" stop-opacity="0.46" />
+                <stop offset="55%" stop-color="#4e3d75" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#4e3d75" stop-opacity="0" />
+              </radialGradient>
+
+              <!-- Outer Ambient Peach/Lavender Halo -->
+              <radialGradient id="deviceOuterAura" cx="58%" cy="38%" r="54%">
+                <stop offset="0%" stop-color="#ffe6dc" stop-opacity="0.78" />
+                <stop offset="48%" stop-color="#f3c5db" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#b9a9e0" stop-opacity="0" />
+              </radialGradient>
+
+              <!-- Upper Shell Matte Lavender-Peach Gradient -->
+              <radialGradient id="upperShellGrad" cx="68%" cy="28%" r="74%" fx="74%" fy="22%">
+                <stop offset="0%" stop-color="#fff4ef" />
+                <stop offset="22%" stop-color="#f4dce6" />
+                <stop offset="52%" stop-color="#c3b1dc" />
+                <stop offset="82%" stop-color="#9687be" />
+                <stop offset="100%" stop-color="#7c6ea8" />
+              </radialGradient>
+
+              <!-- Lower Shell Base Shading -->
+              <linearGradient id="lowerShellGrad" x1="15%" y1="30%" x2="85%" y2="85%">
+                <stop offset="0%" stop-color="#7869a3" />
+                <stop offset="45%" stop-color="#9584bb" />
+                <stop offset="78%" stop-color="#bfa9d6" />
+                <stop offset="100%" stop-color="#e5ccd9" />
+              </linearGradient>
+
+              <!-- Rim Highlight Overlay -->
+              <radialGradient id="rimSpecular" cx="72%" cy="26%" r="55%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
+                <stop offset="45%" stop-color="#ffe5dc" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </radialGradient>
+
+              <!-- Glowing LED Seam Filter -->
+              <filter id="ledGlowFilter" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="4.5" result="blur1" />
+                <feGaussianBlur stdDeviation="11" result="blur2" />
+                <feMerge>
+                  <feMergeNode in="blur2" />
+                  <feMergeNode in="blur1" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+
+              <!-- Subtle Recessed Button Inner Shadow -->
+              <linearGradient id="buttonRecessGrad" x1="25%" y1="15%" x2="75%" y2="85%">
+                <stop offset="0%" stop-color="#9e8ec5" stop-opacity="0.55" />
+                <stop offset="50%" stop-color="#cbb8df" stop-opacity="0.2" />
+                <stop offset="100%" stop-color="#fff4f0" stop-opacity="0.7" />
+              </linearGradient>
+
+              <linearGradient id="buttonSurfaceGrad" x1="20%" y1="15%" x2="80%" y2="85%">
+                <stop offset="0%" stop-color="#cbb9e0" />
+                <stop offset="55%" stop-color="#decce7" />
+                <stop offset="100%" stop-color="#f2e1ea" />
+              </linearGradient>
+
+              <!-- Indicator Dot Glow -->
+              <filter id="dotGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Soft Ground/Hill Contact Shadow -->
+            <ellipse cx="262" cy="316" rx="165" ry="34" fill="url(#pebbleDropShadow)" />
+
+            <!-- Warm Ethereal Backlight Aura -->
+            <ellipse cx="272" cy="184" rx="235" ry="158" fill="url(#deviceOuterAura)" />
+
+            <!-- Lower Hemisphere Body -->
+            <path
+              d="M 78 182
+                 C 74 238, 146 296, 264 298
+                 C 382 300, 452 246, 448 188
+                 C 424 234, 354 260, 262 258
+                 C 170 256, 102 226, 78 182 Z"
+              fill="url(#lowerShellGrad)"
+            />
+
+            <!-- Upper Pebble Dome Body -->
+            <path
+              d="M 78 182
+                 C 76 112, 152 68, 262 70
+                 C 372 72, 450 118, 448 188
+                 C 426 234, 354 259, 262 257
+                 C 170 255, 100 226, 78 182 Z"
+              fill="url(#upperShellGrad)"
+            />
+
+            <!-- Soft Peach Top-Right Specular Sheen -->
+            <path
+              d="M 82 178
+                 C 82 114, 156 72, 262 74
+                 C 368 76, 444 120, 444 184
+                 C 422 228, 352 253, 262 251
+                 C 172 249, 104 222, 82 178 Z"
+              fill="url(#rimSpecular)"
+            />
+
+            <!-- Glowing Equator LED Light Ring (Outer Halo + Crisp Core) -->
+            <path
+              id="pebble-led-ring"
+              class="led-ring-glow"
+              d="M 78.5 182
+                 C 101 227, 170 257, 262 259
+                 C 354 261, 425 234, 447.5 188"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="4.2"
+              stroke-linecap="round"
+              filter="url(#ledGlowFilter)"
+            />
+            <!-- Inner Crisp White Filament Line -->
+            <path
+              d="M 79 182.5
+                 C 101.5 227, 170 256.8, 262 258.8
+                 C 354 260.8, 424.5 234, 447 188.5"
+              fill="none"
+              stroke="#fff9fc"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              opacity="0.96"
+            />
+
+            <!-- Subtle Engraved LUNERA Wordmark on Top Surface (Perspective Tilted) -->
+            <g transform="translate(268, 128) rotate(-3.5) skewX(-14)">
+              <text
+                x="0"
+                y="0"
+                text-anchor="middle"
+                fill="#5e507c"
+                fill-opacity="0.62"
+                font-family="Plus Jakarta Sans, Inter, sans-serif"
+                font-size="13.5"
+                font-weight="600"
+                letter-spacing="4.2"
+              >
+                LUNERA
+              </text>
+              <!-- Tiny bottom highlight for debossed engraved look -->
+              <text
+                x="0.4"
+                y="0.8"
+                text-anchor="middle"
+                fill="#ffffff"
+                fill-opacity="0.35"
+                font-family="Plus Jakarta Sans, Inter, sans-serif"
+                font-size="13.5"
+                font-weight="600"
+                letter-spacing="4.2"
+              >
+                LUNERA
+              </text>
+            </g>
+
+            <!-- Recessed Circular Touch Sensor Button -->
+            <g transform="translate(309, 178) rotate(-4) skewX(-8)">
+              <!-- Outer recessed groove -->
+              <ellipse
+                cx="0"
+                cy="0"
+                rx="22"
+                ry="16.5"
+                fill="url(#buttonRecessGrad)"
+                stroke="#7d6da6"
+                stroke-opacity="0.42"
+                stroke-width="1.2"
+              />
+              <!-- Inner tactile pad -->
+              <ellipse
+                cx="0"
+                cy="0.5"
+                rx="20.2"
+                ry="15"
+                fill="url(#buttonSurfaceGrad)"
+                stroke="#ffffff"
+                stroke-opacity="0.45"
+                stroke-width="0.8"
+              />
+            </g>
+
+            <!-- Glowing Status Pinpoint LED below the touch button -->
+            <ellipse
+              id="pebble-indicator-dot"
+              cx="326"
+              cy="208"
+              rx="3.4"
+              ry="2.5"
+              fill="#ffffff"
+              filter="url(#dotGlow)"
+            />
+          </svg>
+
+          <!-- Subtle Hover Tooltip -->
+          <span class="pointer-events-none absolute -bottom-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-[11px] tracking-wide text-white/85 bg-white/15 backdrop-blur-md px-3 py-1 rounded-full border border-white/25">
+            Tap pebble to shift rhythm
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Column: Stacked Telemetry Widgets -->
+      <div class="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col items-stretch justify-center gap-4 lg:gap-4.5 w-full max-w-[440px] lg:max-w-[275px] mx-auto lg:ml-auto lg:mr-0">
+
+        <!-- WIDGET 1: Night Rhythm -->
+        <div
+          id="night-rhythm-card"
+          class="glass-widget flex-1 p-5 flex flex-col justify-between min-h-[195px] cursor-pointer relative overflow-hidden"
+          onmousemove="handleWaveScrub(event)"
+          onmouseleave="resetWaveScrub()"
+        >
+          <div class="flex items-center justify-between">
+            <h2 class="text-[14.5px] font-medium text-white/95 tracking-[-0.01em]">Night Rhythm</h2>
+            <span id="rhythm-time-badge" class="text-[10.5px] font-medium text-white/75 opacity-0 transition-opacity duration-200">
+              Deep Rest • 2AM
+            </span>
+          </div>
+
+          <!-- Interactive Smooth Bezier Wave Chart -->
+          <div class="relative w-full h-[112px] my-1">
+            <svg id="night-rhythm-svg" viewBox="0 0 240 110" class="w-full h-full overflow-visible">
+              <defs>
+                <!-- Vertical soft white fill under peak -->
+                <linearGradient id="peakAreaFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28" />
+                  <stop offset="75%" stop-color="#ffffff" stop-opacity="0.06" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0" />
+                </linearGradient>
+
+                <!-- Faint vertical grid line gradient -->
+                <linearGradient id="gridLineGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.03" />
+                  <stop offset="50%" stop-color="#ffffff" stop-opacity="0.14" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04" />
+                </linearGradient>
+
+                <!-- Glowing orb filter -->
+                <filter id="orbPeakGlow" x="-120%" y="-120%" width="340%" height="340%">
+                  <feGaussianBlur stdDeviation="4.5" result="blur1" />
+                  <feGaussianBlur stdDeviation="9" result="blur2" />
+                  <feMerge>
+                    <feMergeNode in="blur2" />
+                    <feMergeNode in="blur1" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Vertical Time Grid Lines -->
+              <line x1="28" y1="8" x2="28" y2="96" stroke="url(#gridLineGrad)" stroke-width="1" />
+              <line x1="88" y1="8" x2="88" y2="96" stroke="url(#gridLineGrad)" stroke-width="1" />
+              <line x1="148" y1="8" x2="148" y2="96" stroke="url(#gridLineGrad)" stroke-width="1" />
+              <line x1="208" y1="8" x2="208" y2="96" stroke="url(#gridLineGrad)" stroke-width="1" />
+
+              <!-- Highlighted Shaded Window Between 12:30AM and 2:45AM -->
+              <path
+                d="M 118 56 C 128 38, 138 24, 148 24 C 160 24, 172 34, 184 44 L 184 96 L 118 96 Z"
+                fill="url(#peakAreaFill)"
+              />
+
+              <!-- Smooth Sinusoidal Bezier Curve -->
+              <path
+                id="rhythm-curve-path"
+                d="M 14 68 C 32 42, 46 38, 62 56 C 78 74, 94 78, 110 56 C 126 34, 136 24, 148 24 C 162 24, 176 40, 194 46 C 208 50, 218 46, 228 40"
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.78)"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+
+              <!-- Glowing Peak Orb Marker (Default at 2AM: x=148, y=24) -->
+              <g id="rhythm-orb-group" transform="translate(148, 24)">
+                <circle r="11" fill="#ffffff" fill-opacity="0.22" />
+                <circle r="6.5" fill="#ffffff" fill-opacity="0.45" />
+                <circle r="3.8" fill="#ffffff" filter="url(#orbPeakGlow)" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- X-Axis Time Labels -->
+          <div class="grid grid-cols-4 text-center text-[9.5px] font-medium tracking-wider text-white/75 pt-0.5">
+            <span>10PM</span>
+            <span>12AM</span>
+            <span class="text-white font-semibold">2AM</span>
+            <span>4AM</span>
+          </div>
+        </div>
+
+        <!-- WIDGET 2: Period Comfort -->
+        <div
+          id="period-comfort-card"
+          onclick="cycleComfortScore()"
+          class="glass-widget flex-1 p-5 flex flex-col justify-between min-h-[212px] cursor-pointer relative overflow-hidden"
+        >
+          <div>
+            <p class="text-[13px] font-normal text-white/90 tracking-[-0.01em]">Period Comfort</p>
+            <div class="flex items-baseline gap-1 mt-0.5">
+              <span id="comfort-percentage" class="font-['Plus_Jakarta_Sans'] text-[30px] font-semibold leading-tight text-white tracking-tight">78%</span>
+            </div>
+          </div>
+
+          <!-- Translucent Multi-Layered Glowing Lotus / Mandala Graphic -->
+          <div class="flex items-center justify-center my-1">
+            <svg viewBox="0 0 120 120" class="lotus-svg w-[84px] h-[84px] overflow-visible">
+              <defs>
+                <radialGradient id="lotusAura" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+                  <stop offset="42%" stop-color="#ffd5e8" stop-opacity="0.45" />
+                  <stop offset="75%" stop-color="#d7b8f3" stop-opacity="0.18" />
+                  <stop offset="100%" stop-color="#d7b8f3" stop-opacity="0" />
+                </radialGradient>
+
+                <linearGradient id="petalGradOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+                  <stop offset="55%" stop-color="#f7c8e0" stop-opacity="0.36" />
+                  <stop offset="100%" stop-color="#c9a8e6" stop-opacity="0.18" />
+                </linearGradient>
+
+                <linearGradient id="petalGradInner" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+                  <stop offset="65%" stop-color="#ffe1ee" stop-opacity="0.52" />
+                  <stop offset="100%" stop-color="#e3c1f5" stop-opacity="0.25" />
+                </linearGradient>
+              </defs>
+
+              <!-- Soft Ambient Glow -->
+              <circle cx="60" cy="60" r="54" fill="url(#lotusAura)" />
+
+              <!-- Concentric Delicate Mandala Rings -->
+              <circle cx="60" cy="60" r="41" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="0.8" />
+              <circle cx="60" cy="60" r="32" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="0.8" />
+
+              <!-- Outer 12-Petal Lotus Layer -->
+              <g transform="translate(60,60)">
+                <g id="outer-petals">
+                  <path d="M0,-42 C11,-28 11,-12 0,0 C-11,-12 -11,-28 0,-42 Z" fill="url(#petalGradOuter)" stroke="rgba(255,255,255,0.45)" stroke-width="0.6" transform="rotate(0)" />
+                  <path d="M0,-42 C11,-28 11,-12 0,0 C-11,-12 -11,-28 0,-42 Z" fill="url(#petalGradOuter)" stroke="rgba(255,255,255,0.45)" stroke-width="0.6" transform="rotate(30)" />
+                  <path d="M0,-42 C11,-28 11,-12 0,0 C-11,-12 -11,-28 0,-42 Z" fill="url(#petalGradOuter)" stroke="rgba(255,255,255,0.45)" stroke-width="0.6" transform="rotate(60)" />
+                  <path d="M0,-42 C11,-28 11,-12 0,0 C-11,-12 -11,-28 0,-42 Z" fill="url(#petalGradOuter)" stroke="rgba(255,255,255,0.45)" stroke-width="0.6" transform="rotate(90)" />
+                  <path d="M0,-42 C11,-28 11,-12 0,0 C-11,-12 -11,-28 0,-42 Z" fill="url(#petalGradOuter)" stroke="rgba(255,255,255,0.45)" stroke-width="0.6" transform="rotate(120)" />
+                  <path d="M0,-42 C11,-28 11,-12 0,0 C-11,-12 -11,-28 0,-42 Z" fill="url(#petalGradOuter)" stroke="rgba(255,255,255,0.45)" stroke-width="0.6" transform="rotate(150)" />
+                  <path d="M0,-42 C11,-28 11,-12 0,0 C-11,-12 -11,-28 0,-42 Z" fill="url(#petalGradOuter)" stroke="rgba(255,255,255,0.45)" stroke-width="0.6" transform="rotate(180)" />
+                  <path d="M0,-42 C11,-28 11,-12 0,0 C-11,-12 -11,-28 0,-42 Z" fill="url(#petalGradOuter)" stroke="rgba(255,255,255,0.45)" stroke-width="0.6" transform="rotate(210)" />
+                  <path d="M0,-42 C11,-28 11,-12 0,0 C-11,-12 -11,-28 0,-42 Z" fill="url(#petalGradOuter)" stroke="rgba(255,255,255,0.45)" stroke-width="0.6" transform="rotate(240)" />
+                  <path d="M0,-42 C11,-28 11,-12 0,0 C-11,-12 -11,-28 0,-42 Z" fill="url(#petalGradOuter)" stroke="rgba(255,255,255,0.45)" stroke-width="0.6" transform="rotate(270)" />
+                  <path d="M0,-42 C11,-28 11,-12 0,0 C-11,-12 -11,-28 0,-42 Z" fill="url(#petalGradOuter)" stroke="rgba(255,255,255,0.45)" stroke-width="0.6" transform="rotate(300)" />
+                  <path d="M0,-42 C11,-28 11,-12 0,0 C-11,-12 -11,-28 0,-42 Z" fill="url(#petalGradOuter)" stroke="rgba(255,255,255,0.45)" stroke-width="0.6" transform="rotate(330)" />
+                </g>
+
+                <!-- Inner 8-Petal Crown -->
+                <g>
+                  <path d="M0,-28 C9,-18 9,-8 0,0 C-9,-8 -9,-18 0,-28 Z" fill="url(#petalGradInner)" stroke="rgba(255,255,255,0.75)" stroke-width="0.7" transform="rotate(22.5)" />
+                  <path d="M0,-28 C9,-18 9,-8 0,0 C-9,-8 -9,-18 0,-28 Z" fill="url(#petalGradInner)" stroke="rgba(255,255,255,0.75)" stroke-width="0.7" transform="rotate(67.5)" />
+                  <path d="M0,-28 C9,-18 9,-8 0,0 C-9,-8 -9,-18 0,-28 Z" fill="url(#petalGradInner)" stroke="rgba(255,255,255,0.75)" stroke-width="0.7" transform="rotate(112.5)" />
+                  <path d="M0,-28 C9,-18 9,-8 0,0 C-9,-8 -9,-18 0,-28 Z" fill="url(#petalGradInner)" stroke="rgba(255,255,255,0.75)" stroke-width="0.7" transform="rotate(157.5)" />
+                  <path d="M0,-28 C9,-18 9,-8 0,0 C-9,-8 -9,-18 0,-28 Z" fill="url(#petalGradInner)" stroke="rgba(255,255,255,0.75)" stroke-width="0.7" transform="rotate(202.5)" />
+                  <path d="M0,-28 C9,-18 9,-8 0,0 C-9,-8 -9,-18 0,-28 Z" fill="url(#petalGradInner)" stroke="rgba(255,255,255,0.75)" stroke-width="0.7" transform="rotate(247.5)" />
+                  <path d="M0,-28 C9,-18 9,-8 0,0 C-9,-8 -9,-18 0,-28 Z" fill="url(#petalGradInner)" stroke="rgba(255,255,255,0.75)" stroke-width="0.7" transform="rotate(292.5)" />
+                  <path d="M0,-28 C9,-18 9,-8 0,0 C-9,-8 -9,-18 0,-28 Z" fill="url(#petalGradInner)" stroke="rgba(255,255,255,0.75)" stroke-width="0.7" transform="rotate(337.5)" />
+                </g>
+
+                <!-- Radiant Lotus Core -->
+                <circle cx="0" cy="0" r="8.5" fill="#ffffff" fill-opacity="0.88" />
+                <circle cx="0" cy="0" r="4.5" fill="#fff4fa" />
+              </g>
+            </svg>
+          </div>
+
+          <p id="comfort-caption" class="text-center text-[9.5px] font-normal text-white/85 tracking-wide">
+            Feeling lighter and more at ease
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. BOTTOM HORIZON LINE + CTA BAR -->
+    <footer class="relative z-20 px-6 sm:px-10 lg:px-12 pb-6 sm:pb-8 pt-2">
+      <!-- Horizontal Hairline Divider with Centered Radiant Starburst Orb -->
+      <div class="relative flex items-center justify-center w-full mb-5 sm:mb-6">
+        <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-white/45 to-transparent"></div>
+        <div class="horizon-flare absolute left-1/2 -translate-x-1/2"></div>
+      </div>
+
+      <!-- Bottom Row: Social Proof Left + Primary CTA Center -->
+      <div class="relative flex flex-col sm:flex-row items-center justify-between gap-4">
+        <!-- Bottom-Left Social Proof Avatar + Text -->
+        <div class="flex items-center gap-3 self-start sm:self-auto">
+          <div class="w-7 h-7 rounded-full overflow-hidden border border-white/60 shadow-sm flex-shrink-0 bg-gradient-to-br from-rose-200 via-purple-200 to-indigo-300 relative">
+            <!-- Stylized Artistic Portrait Avatar SVG (Zero external broken URLs) -->
+            <svg viewBox="0 0 40 40" class="w-full h-full">
+              <defs>
+                <linearGradient id="avatarSky" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#c9b6e4" />
+                  <stop offset="100%" stop-color="#f3d1dc" />
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" fill="url(#avatarSky)" />
+              <!-- Hair silhouette -->
+              <path d="M11 38 C10 24, 13 11, 21 11 C29 11, 31 23, 30 38 Z" fill="#4a395c" />
+              <!-- Face & neck -->
+              <circle cx="20.5" cy="18.5" r="5.5" fill="#f3cbb8" />
+              <path d="M16 26 C18 24.5, 23 24.5, 25 26 L27 38 L14 38 Z" fill="#e6d7f2" />
+              <!-- Soft hair wave -->
+              <path d="M15 16 C16 12, 24 12, 26 18 C24 15, 18 15, 15 19 Z" fill="#3b2c4a" />
+            </svg>
+          </div>
+          <span class="text-[12.5px] sm:text-[13px] font-normal text-white/95 drop-shadow-sm">
+            Thousand unwind with Lunera
+          </span>
+        </div>
+
+        <!-- Bottom-Center Crisp White Pill CTA Button -->
+        <div class="sm:absolute sm:left-1/2 sm:-translate-x-1/2">
+          <button
+            type="button"
+            onclick="openInfoModal('discover')"
+            class="bg-white text-[#3b3454] hover:bg-white/95 active:scale-[0.98] px-7 py-3 rounded-full text-[13px] font-medium tracking-[-0.01em] shadow-[0_10px_28px_rgba(62,46,96,0.22)] hover:shadow-[0_14px_34px_rgba(255,255,255,0.4)] transition-all duration-300 cursor-pointer"
+          >
+            Discover Lunera
+          </button>
+        </div>
+
+        <!-- Right spacer to balance flex layout -->
+        <div class="hidden sm:block w-[160px]"></div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- INTERACTIVE EXPERIENCE / NAVIGATION PREVIEW MODAL -->
+  <div id="info-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2c2344]/45 backdrop-blur-md" onclick="if(event.target===this) closeInfoModal()">
+    <div class="modal-card relative w-full max-w-lg rounded-[26px] bg-gradient-to-br from-[#9f9bd4]/95 via-[#bcaed9]/95 to-[#dfc4d6]/95 border border-white/50 p-7 sm:p-8 text-white shadow-2xl">
+      <button
+        type="button"
+        onclick="closeInfoModal()"
+        aria-label="Close modal"
+        class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 flex items-center justify-center text-white/90 transition-colors cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <div id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/30 text-[10px] tracking-[0.1em] uppercase mb-3">
+        LUNERA EXPERIENCE
+      </div>
+
+      <h3 id="modal-title" class="font-['Plus_Jakarta_Sans'] text-2xl sm:text-3xl font-medium tracking-tight mb-3">
+        Unwind Gently with Lunera
+      </h3>
+
+      <p id="modal-body" class="text-sm text-white/90 leading-relaxed mb-6">
+        Designed specifically for women's circadian and infradian rhythms, Lunera pairs gentle acoustic resonance, warm dusk light therapy, and cycle-aware thermal comfort in one tactile bedside pebble.
+      </p>
+
+      <div id="modal-metrics" class="grid grid-cols-3 gap-3 mb-6">
+        <div class="rounded-2xl bg-white/15 border border-white/25 p-3.5 text-center">
+          <div class="text-lg font-semibold">432 Hz</div>
+          <div class="text-[11px] text-white/75 mt-0.5">Acoustic Calm</div>
+        </div>
+        <div class="rounded-2xl bg-white/15 border border-white/25 p-3.5 text-center">
+          <div class="text-lg font-semibold">28-Day</div>
+          <div class="text-[11px] text-white/75 mt-0.5">Cycle Sync</div>
+        </div>
+        <div class="rounded-2xl bg-white/15 border border-white/25 p-3.5 text-center">
+          <div class="text-lg font-semibold">Zero</div>
+          <div class="text-[11px] text-white/75 mt-0.5">Screen Glare</div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3">
+        <button
+          type="button"
+          onclick="closeInfoModal()"
+          class="px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-medium transition-colors cursor-pointer"
+        >
+          Return to Meadow
+        </button>
+        <button
+          type="button"
+          onclick="cycleDeviceMode(); closeInfoModal();"
+          class="px-6 py-2.5 rounded-full bg-white text-[#3b3454] text-xs font-medium shadow-md hover:bg-white/95 transition-all cursor-pointer"
+        >
+          Activate Calming Pulse
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 1. PROCEDURAL DREAMY LAVENDER & GOLDEN-HOUR MEADOW LANDSCAPE RENDERER
+     * Renders both the crisp inner viewport hillside meadow and the soft-focus outer backdrop
+     * so the scene matches the ethereal lavender grass & golden-hour horizon 100%.
+     */
+    function renderMeadowScene(canvas, isOuterBackdrop) {
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width || window.innerWidth;
+      const h = rect.height || window.innerHeight;
+
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      // A. Dreamy Sky & Horizon Gradient
+      const skyGrad = ctx.createLinearGradient(0, 0, w * 0.25, h * 0.72);
+      skyGrad.addColorStop(0.0, '#8d92ce');   // Upper periwinkle lavender
+      skyGrad.addColorStop(0.32, '#a7a4d9');  // Mid soft violet-blue
+      skyGrad.addColorStop(0.54, '#cbb5df');  // Lilac mist
+      skyGrad.addColorStop(0.68, '#edd2cd');  // Warm golden-peach horizon glow
+      skyGrad.addColorStop(0.84, '#c4add3');  // Lower lavender meadow haze
+      skyGrad.addColorStop(1.0, '#a392c2');   // Deep twilight grass base
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // B. Warm Sunset Glow Behind Center-Right Horizon
+      const sunGlow = ctx.createRadialGradient(w * 0.56, h * 0.62, 10, w * 0.56, h * 0.62, w * 0.48);
+      sunGlow.addColorStop(0, 'rgba(255, 232, 214, 0.72)');
+      sunGlow.addColorStop(0.45, 'rgba(244, 206, 218, 0.32)');
+      sunGlow.addColorStop(1, 'rgba(200, 180, 225, 0)');
+      ctx.fillStyle = sunGlow;
+      ctx.fillRect(0, 0, w, h);
+
+      // Helper for organic rolling hill height
+      function getHillY(x, layer) {
+        const nx = x / w;
+        if (layer === 0) {
+          // Distant left-to-center rolling ridge (peaking behind pebble)
+          return h * (0.63 - 0.11 * Math.exp(-Math.pow((nx - 0.36) / 0.22, 2)) + 0.03 * Math.sin(nx * 5.2));
+        } else if (layer === 1) {
+          // Midground sweeping lavender hillside
+          return h * (0.68 - 0.07 * Math.exp(-Math.pow((nx - 0.34) / 0.26, 2)) + 0.025 * Math.cos(nx * 4.5));
+        } else {
+          // Foreground undulating meadow floor
+          return h * (0.76 + 0.035 * Math.sin(nx * 3.8 + 0.6));
+        }
+      }
+
+      // Deterministic pseudo-random generator for consistent grass texture
+      let seed = isOuterBackdrop ? 42 : 108;
+      function rand() {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return seed / 4294967296;
+      }
+
+      // C. Draw Distant Soft Lavender Hill Silhouette (Layer 0)
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 6) {
+        ctx.lineTo(x, getHillY(x, 0));
+      }
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      const hill0Grad = ctx.createLinearGradient(0, h * 0.5, 0, h);
+      hill0Grad.addColorStop(0, '#9a93c7');
+      hill0Grad.addColorStop(0.35, '#b6a4cf');
+      hill0Grad.addColorStop(1, '#8c7cb0');
+      ctx.fillStyle = hill0Grad;
+      ctx.fill();
+
+      // D. Draw Midground Hillside Base (Layer 1)
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 6) {
+        ctx.lineTo(x, getHillY(x, 1));
+      }
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      const hill1Grad = ctx.createLinearGradient(0, h * 0.58, 0, h);
+      hill1Grad.addColorStop(0, '#b59fc9');
+      hill1Grad.addColorStop(0.45, '#9d87b8');
+      hill1Grad.addColorStop(1, '#7c699c');
+      ctx.fillStyle = hill1Grad;
+      ctx.fill();
+
+      // E. Fine Luminous Lavender Grass Blades Across the Ridge & Meadow
+      const bladeCount = isOuterBackdrop ? 1400 : 3400;
+      for (let i = 0; i < bladeCount; i++) {
+        const bx = rand() * w;
+        const depth = Math.pow(rand(), 1.35); // 0 = near ridge crest, 1 = foreground bottom
+        const ridgeTop = getHillY(bx, 0);
+        const by = ridgeTop + depth * (h - ridgeTop + 25);
+
+        const bladeHeight = (6 + depth * 28) * (0.7 + rand() * 0.6);
+        const lean = (rand() - 0.45) * (8 + depth * 14);
+
+        // Warm golden rim-light near crest & right side, cool lavender in shadows
+        const isSunlit = (depth < 0.38 && bx > w * 0.22 && bx < w * 0.85) || rand() > 0.62;
+        if (isSunlit) {
+          const alpha = 0.16 + rand() * 0.28;
+          ctx.strokeStyle = rand() > 0.45
+            ? `rgba(255, 232, 212, ${alpha})`
+            : `rgba(242, 212, 238, ${alpha})`;
+        } else {
+          const alpha = 0.22 + rand() * 0.32;
+          ctx.strokeStyle = rand() > 0.5
+            ? `rgba(128, 110, 166, ${alpha})`
+            : `rgba(158, 138, 194, ${alpha})`;
+        }
+
+        ctx.lineWidth = 0.6 + depth * 1.15;
+        ctx.beginPath();
+        ctx.moveTo(bx, by);
+        ctx.quadraticCurveTo(
+          bx + lean * 0.45,
+          by - bladeHeight * 0.55,
+          bx + lean,
+          by - bladeHeight
+        );
+        ctx.stroke();
+      }
+
+      // F. Soft Golden Wildflowers Cluster in Lower-Right Foreground (matching screenshot)
+      const flowerClusterX = w * 0.72;
+      const flowerClusterY = h * 0.86;
+      const flowerSpots = [
+        { dx: -14, dy: -8, r: 9 },
+        { dx: 4, dy: -16, r: 11 },
+        { dx: 18, dy: -4, r: 8 },
+        { dx: -6, dy: 10, r: 10 },
+        { dx: 14, dy: 14, r: 9 },
+        { dx: -24, dy: 6, r: 7 },
+        { dx: 26, dy: 8, r: 7.5 }
+      ];
+
+      flowerSpots.forEach((f) => {
+        const fx = flowerClusterX + f.dx * (w / 1200);
+        const fy = flowerClusterY + f.dy * (h / 800);
+        const radius = f.r * (w / 1100);
+
+        const glow = ctx.createRadialGradient(fx, fy, 1, fx, fy, radius * 2.1);
+        glow.addColorStop(0, 'rgba(255, 224, 118, 0.82)');
+        glow.addColorStop(0.5, 'rgba(244, 198, 92, 0.35)');
+        glow.addColorStop(1, 'rgba(244, 198, 92, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(fx, fy, radius * 2.1, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // G. Subtle Foreground Depth Blur Veil at Bottom Edge
+      const bottomMist = ctx.createLinearGradient(0, h * 0.82, 0, h);
+      bottomMist.addColorStop(0, 'rgba(182, 162, 212, 0)');
+      bottomMist.addColorStop(1, 'rgba(195, 178, 222, 0.36)');
+      ctx.fillStyle = bottomMist;
+      ctx.fillRect(0, h * 0.82, w, h * 0.18);
+    }
+
+    function paintAllCanvases() {
+      renderMeadowScene(document.getElementById('outer-backdrop-canvas'), true);
+      renderMeadowScene(document.getElementById('inner-meadow-canvas'), false);
+    }
+
+    window.addEventListener('load', paintAllCanvases);
+    window.addEventListener('resize', paintAllCanvases);
+
+    /**
+     * 2. INTERACTIVE NIGHT RHYTHM WAVE SCRUBBING
+     */
+    const rhythmPoints = [
+      { x: 28,  y: 52, time: '10PM', label: 'Wind Down • 10PM' },
+      { x: 88,  y: 72, time: '12AM', label: 'Light Drift • 12AM' },
+      { x: 148, y: 24, time: '2AM',  label: 'Deep Rest • 2AM' },
+      { x: 208, y: 46, time: '4AM',  label: 'REM Balance • 4AM' }
+    ];
+
+    function handleWaveScrub(e) {
+      const card = document.getElementById('night-rhythm-card');
+      const rect = card.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width;
+
+      let closest = rhythmPoints[2];
+      let minDist = Infinity;
+      rhythmPoints.forEach((pt) => {
+        const ptNorm = pt.x / 240;
+        const d = Math.abs(relX - ptNorm);
+        if (d < minDist) {
+          minDist = d;
+          closest = pt;
+        }
+      });
+
+      const orb = document.getElementById('rhythm-orb-group');
+      const badge = document.getElementById('rhythm-time-badge');
+      orb.setAttribute('transform', `translate(${closest.x}, ${closest.y})`);
+      badge.textContent = closest.label;
+      badge.style.opacity = '1';
+    }
+
+    function resetWaveScrub() {
+      const orb = document.getElementById('rhythm-orb-group');
+      const badge = document.getElementById('rhythm-time-badge');
+      orb.setAttribute('transform', 'translate(148, 24)');
+      badge.style.opacity = '0';
+    }
+
+    /**
+     * 3. INTERACTIVE PEBBLE DEVICE BREATHING MODES & TELEMETRY SYNC
+     */
+    const deviceModes = [
+      {
+        name: 'Warm Dusk Resonance • 432Hz',
+        ringColor: '#ffffff',
+        bloomOpacity: '0.95',
+        comfort: '78%',
+        caption: 'Feeling lighter and more at ease',
+        deepClass: false
+      },
+      {
+        name: 'Luteal Thermal Soothing • 38°C',
+        ringColor: '#ffe4ef',
+        bloomOpacity: '1',
+        comfort: '84%',
+        caption: 'Gentle warmth easing lower tension',
+        deepClass: true
+      },
+      {
+        name: 'Deep Delta Drift • Pink Noise',
+        ringColor: '#e8efff',
+        bloomOpacity: '0.88',
+        comfort: '91%',
+        caption: 'Restorative calm aligned with your cycle',
+        deepClass: true
+      }
+    ];
+
+    let currentModeIdx = 0;
+
+    function cycleDeviceMode() {
+      currentModeIdx = (currentModeIdx + 1) % deviceModes.length;
+      const mode = deviceModes[currentModeIdx];
+
+      const viewport = document.getElementById('lunera-viewport');
+      const ring = document.getElementById('pebble-led-ring');
+      const statusPill = document.getElementById('device-status-pill');
+      const statusText = document.getElementById('status-text');
+      const bloom = document.getElementById('hero-bloom');
+      const comfortPct = document.getElementById('comfort-percentage');
+      const comfortCap = document.getElementById('comfort-caption');
+
+      if (mode.deepClass) {
+        viewport.classList.add('mode-deep');
+      } else {
+        viewport.classList.remove('mode-deep');
+      }
+
+      ring.setAttribute('stroke', mode.ringColor);
+      bloom.style.opacity = mode.bloomOpacity;
+      statusText.textContent = mode.name;
+      statusPill.style.opacity = '1';
+
+      comfortPct.textContent = mode.comfort;
+      comfortCap.textContent = mode.caption;
+    }
+
+    function cycleComfortScore() {
+      cycleDeviceMode();
+    }
+
+    /**
+     * 4. NAVIGATION & DISCOVER MODAL HANDLERS
+     */
+    const modalContentMap = {
+      'how-it-works': {
+        badge: 'HOW IT WORKS',
+        title: 'Tactile Calm Without Screens',
+        body: 'Place Lunera beside your bed. A single touch awakens a warm horizon halo and subtle acoustic pulse that guides your breathing into slow, restorative sleep.'
+      },
+      'features': {
+        badge: 'CORE FEATURES',
+        title: 'Adaptive Light, Sound & Warmth',
+        body: 'Engineered with a 360° diffused LED seam, bio-adaptive acoustic resonance, and palm-sized thermal comfort designed to melt away evening tension.'
+      },
+      'womens-wellness': {
+        badge: "WOMEN'S WELLNESS",
+        title: 'Synced to Every Phase of Your Cycle',
+        body: 'From follicular energy to luteal rest and menstrual relief, Lunera gently adapts evening light warmth and soothing frequencies to support hormonal balance.'
+      },
+      'science': {
+        badge: 'CLINICAL SCIENCE',
+        title: 'Rooted in Circadian & Infradian Biology',
+        body: 'Developed alongside women’s sleep researchers to lower evening cortisol, support natural melatonin release, and improve deep slow-wave sleep continuity.'
+      },
+      'journal': {
+        badge: 'THE LUNERA JOURNAL',
+        title: 'Rituals for Restorative Nights',
+        body: 'Explore guided wind-down essays, breathwork reflections, and stories from thousands of women reclaiming peaceful, unhurried nights.'
+      },
+      'explore': {
+        badge: 'EXPLORE LUNERA',
+        title: 'Your Sanctuary for Nightly Rest',
+        body: 'Experience the tactile pebble designed to turn your bedroom into a serene twilight meadow—free of notifications, blue light, or bedside clutter.'
+      },
+      'discover': {
+        badge: 'DISCOVER LUNERA',
+        title: 'Unwind Gently, Every Night',
+        body: 'Designed specifically for women’s circadian and infradian rhythms, Lunera pairs gentle acoustic resonance, warm dusk light therapy, and cycle-aware comfort.'
+      }
+    };
+
+    function openInfoModal(key, navBtn) {
+      document.querySelectorAll('.nav-item').forEach((el) => el.classList.remove('active'));
+      if (navBtn) navBtn.classList.add('active');
+
+      const data = modalContentMap[key] || modalContentMap['discover'];
+      document.getElementById('modal-badge').textContent = data.badge;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-body').textContent = data.body;
+
+      document.getElementById('info-modal').classList.add('open');
+    }
+
+    function closeInfoModal() {
+      document.getElementById('info-modal').classList.remove('open');
+      document.querySelectorAll('.nav-item').forEach((el) => el.classList.remove('active'));
+    }
+
+    function resetExperience(e) {
+      if (e) e.preventDefault();
+      currentModeIdx = 0;
+      const mode = deviceModes[0];
+      document.getElementById('lunera-viewport').classList.remove('mode-deep');
+      document.getElementById('pebble-led-ring').setAttribute('stroke', mode.ringColor);
+      document.getElementById('device-status-pill').style.opacity = '0';
+      document.getElementById('comfort-percentage').textContent = mode.comfort;
+      document.getElementById('comfort-caption').textContent = mode.caption;
+      closeInfoModal();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeInfoModal();
+    });
+  </script>
+</body>
+</html>

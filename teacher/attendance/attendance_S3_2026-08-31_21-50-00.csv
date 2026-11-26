@@ -1,0 +1,4 @@
+"Student ID","Student Name",Gender,Status,Reason,Date,Time,Class,Teacher
+27,isaie,Female,present,,2026-08-31,21:50:00,S3,kim
+26,keza,Male,absent,sick,2026-08-31,21:50:00,S3,kim
+25,kimana,Male,present,,2026-08-31,21:50:00,S3,kim

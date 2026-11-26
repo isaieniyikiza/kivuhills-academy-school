@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="/nyacyina/icon/image.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lexi — Your Smart Voice Assistant</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Plus Jakarta Sans & Inter Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ink-primary: #272a37;
+      --ink-secondary: #565b70;
+      --ink-muted: #8b91a6;
+      --grid-line: rgba(255, 255, 255, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      /* Soft diagonal pastel studio gradient backdrop */
+      background: linear-gradient(
+        130deg,
+        #b3c4ed 0%,
+        #c8d1ef 35%,
+        #dad6ee 64%,
+        #e7c3d0 100%
+      );
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Subtle ambient studio light orbs behind the main card */
+    .studio-ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(169, 191, 245, 0.55) 0%, transparent 48%),
+        radial-gradient(circle at 84% 82%, rgba(235, 189, 206, 0.6) 0%, transparent 52%);
+      z-index: 0;
+    }
+
+    /* Main Floating Frosted Showcase Frame */
+    .lexi-showcase-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1240px;
+      height: min(760px, 89vh);
+      min-height: 620px;
+      background: linear-gradient(
+        112deg,
+        #adbce4 0%,
+        #c7d0ec 24%,
+        #dde1f3 56%,
+        #e8ebf7 82%,
+        #e2e5f4 100%
+      );
+      box-shadow:
+        0 38px 90px rgba(79, 88, 130, 0.22),
+        0 8px 28px rgba(102, 112, 158, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.72);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      grid-template-rows: 84px 1fr;
+    }
+
+    @media (min-width: 1024px) {
+      .lexi-showcase-card {
+        grid-template-columns: 112px 1fr;
+        grid-template-rows: 88px 1fr;
+      }
+    }
+
+    /* Soft Diagonal Window Light Beams Across Studio Wall */
+    .studio-window-light {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        linear-gradient(
+          118deg,
+          rgba(255, 255, 255, 0) 18%,
+          rgba(255, 255, 255, 0.26) 36%,
+          rgba(255, 255, 255, 0.05) 50%,
+          rgba(255, 255, 255, 0.34) 68%,
+          rgba(255, 255, 255, 0.08) 88%
+        ),
+        radial-gradient(
+          ellipse at 68% 36%,
+          rgba(255, 255, 255, 0.48) 0%,
+          rgba(255, 255, 255, 0) 62%
+        );
+    }
+
+    /* Architectural Floor Horizon Plane */
+    .studio-floor-plane {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 24%;
+      background: linear-gradient(
+        180deg,
+        rgba(202, 210, 236, 0.18) 0%,
+        rgba(221, 226, 245, 0.56) 28%,
+        rgba(232, 235, 249, 0.78) 100%
+      );
+      border-top: 1px solid rgba(255, 255, 255, 0.32);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Architectural Grid Lines */
+    .grid-top-left {
+      position: relative;
+      z-index: 15;
+      border-right: 1px solid var(--grid-line);
+      border-bottom: 1px solid var(--grid-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .grid-top-main {
+      position: relative;
+      z-index: 15;
+      border-bottom: 1px solid var(--grid-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 36px 0 46px;
+    }
+
+    .grid-sidebar-rail {
+      position: relative;
+      z-index: 15;
+      border-right: 1px solid var(--grid-line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 36px 0 34px 0;
+    }
+
+    .grid-main-stage {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      padding: 0 36px 0 46px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-main-stage {
+        grid-template-columns: 270px 1fr 190px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-main-stage {
+        grid-template-columns: 300px 1fr 210px;
+        padding: 0 44px 0 64px;
+      }
+    }
+
+    /* Navigation Links */
+    .nav-link {
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 1px 6px rgba(96, 108, 152, 0.25);
+      transition: color 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #272a37;
+      text-shadow: none;
+    }
+
+    /* Step Counter 01 / 08 */
+    .step-number-large {
+      font-family: var(--font-display);
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: rgba(255, 255, 255, 0.72);
+      text-shadow: 0 4px 18px rgba(130, 142, 185, 0.18);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .step-number-total {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.52);
+      margin-left: 3px;
+    }
+
+    /* Main Headline & Inline 3D Glass Orb */
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.2vw, 41px);
+      font-weight: 500;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: #282b38;
+    }
+
+    .inline-voice-orb {
+      display: inline-block;
+      vertical-align: -4px;
+      width: 28px;
+      height: 28px;
+      margin-left: 7px;
+      border-radius: 9999px;
+      background:
+        radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.55) 24%, rgba(190, 198, 232, 0.42) 56%, rgba(114, 122, 165, 0.75) 86%, rgba(226, 232, 252, 0.85) 100%);
+      box-shadow:
+        0 6px 14px rgba(88, 96, 140, 0.24),
+        inset 0 -3px 6px rgba(84, 92, 134, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.95);
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .inline-voice-orb::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 6px;
+      width: 9px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      transform: rotate(-28deg);
+      filter: blur(0.4px);
+    }
+
+    /* Translucent Frosted Pre-Order CTA Button */
+    .preorder-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      min-width: 146px;
+      padding: 13px 18px;
+      border-radius: 3px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.16) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow:
+        0 10px 24px rgba(102, 112, 158, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      color: #2b2e3b;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .preorder-btn:hover {
+      background: rgba(255, 255, 255, 0.52);
+      transform: translateY(-2px);
+      box-shadow:
+        0 14px 30px rgba(92, 102, 148, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .preorder-btn:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
+    .btn-arrow {
+      transition: transform 0.25s ease;
+    }
+
+    /* Centerpiece 3D Glass Sculpture Canvas */
+    #glass-sculpture-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      cursor: grab;
+    }
+
+    #glass-sculpture-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Left Rail Pagination Dots */
+    .rail-dot-btn {
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      background: transparent;
+      border: none;
+    }
+
+    .rail-dot-core {
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.65);
+      transition: all 0.25s ease;
+    }
+
+    .rail-dot-btn:hover .rail-dot-core {
+      background: #ffffff;
+      transform: scale(1.25);
+    }
+
+    .rail-dot-btn.active .rail-dot-core {
+      width: 4.5px;
+      height: 4.5px;
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+    }
+
+    .rail-dot-btn.active::before {
+      content: '';
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border-radius: 9999px;
+      border: 1.2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
+    }
+
+    /* Right Voice Command List ("Hey Lexi") */
+    .voice-cmd-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10.5px;
+      font-weight: 400;
+      color: #888ea4;
+      padding: 5px 0;
+      cursor: pointer;
+      transition: color 0.25s ease, transform 0.25s ease;
+      user-select: none;
+    }
+
+    .voice-cmd-item:hover {
+      color: #464b60;
+    }
+
+    .voice-cmd-item.active {
+      color: #222532;
+      font-weight: 600;
+    }
+
+    .cmd-dash {
+      position: absolute;
+      left: -20px;
+      width: 9px;
+      height: 1.2px;
+      background: #7c8299;
+      opacity: 0;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .voice-cmd-item.active .cmd-dash {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .cmd-icon {
+      display: none;
+      width: 12px;
+      height: 12px;
+      color: #272a37;
+      flex-shrink: 0;
+    }
+
+    .voice-cmd-item.active .cmd-icon {
+      display: inline-flex;
+    }
+
+    /* Subtle Simulated Voice Assistant Response Pill */
+    .lexi-voice-toast {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      z-index: 25;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 10px 26px rgba(90, 98, 142, 0.15);
+      font-size: 11px;
+      font-weight: 500;
+      color: #272a37;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .lexi-voice-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes waveBar {
+      0%, 100% { height: 4px; }
+      50% { height: 13px; }
+    }
+
+    .voice-bar {
+      width: 2px;
+      height: 6px;
+      border-radius: 2px;
+      background: #5b67a8;
+      animation: waveBar 0.8s ease-in-out infinite;
+    }
+    .voice-bar:nth-child(2) { animation-delay: 0.15s; }
+    .voice-bar:nth-child(3) { animation-delay: 0.3s; }
+    .voice-bar:nth-child(4) { animation-delay: 0.45s; }
+
+    /* Modal Styling */
+    .modal-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-overlay.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Outer Pastel Studio Ambient Light -->
+  <div class="studio-ambient-bg"></div>
+
+  <!-- Main Floating Architectural Glassmorphic Showcase Frame -->
+  <main id="lexi-card" class="lexi-showcase-card">
+    <!-- Subtle Studio Wall Window Beams & Floor Horizon -->
+    <div class="studio-window-light"></div>
+    <div class="studio-floor-plane"></div>
+
+    <!-- High-Precision Procedural 3D Refractive Glass Sculpture Canvas -->
+    <canvas id="glass-sculpture-canvas"></canvas>
+
+    <!-- 1. TOP-LEFT CALLIGRAPHIC MONOGRAM CELL -->
+    <div class="grid-top-left">
+      <a href="#top" onclick="resetShowcase(event)" aria-label="Lexi Home" class="group p-2 transition-transform duration-300 hover:scale-105">
+        <!-- Minimalist Calligraphic Ribbon / Scribble Monogram SVG -->
+        <svg width="26" height="20" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M4.5 14.5C6.2 9.2 9.8 5.2 12.2 5.5C14.6 5.8 11.4 16.5 13.8 17.2C16.2 17.9 19.8 8.8 22.1 9.2C24.2 9.6 22.4 16.8 24.8 17.2C26.7 17.5 28.4 15.2 29.2 13.6"
+            stroke="#FFFFFF"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <!-- 2. TOP NAVIGATION BAR -->
+    <header class="grid-top-main">
+      <!-- Left-Aligned Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden sm:flex items-center gap-8 lg:gap-11">
+        <button type="button" onclick="selectNavTab(this, 'Material')" class="nav-link">MATERIAL</button>
+        <button type="button" onclick="selectNavTab(this, 'Command')" class="nav-link inline-flex items-center gap-1.5">
+          <span>COMMAND</span>
+          <svg width="8" height="5" viewBox="0 0 8 5" fill="none" class="opacity-75">
+            <path d="M1 1L4 4L7 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" onclick="selectNavTab(this, 'Develope')" class="nav-link">DEVELOPE</button>
+        <button type="button" onclick="selectNavTab(this, 'Support')" class="nav-link">SUPPORT</button>
+      </nav>
+
+      <!-- Mobile spacer -->
+      <div class="sm:hidden text-[10px] tracking-[0.16em] font-semibold text-white/90 uppercase">LEXI</div>
+
+      <!-- Top-Right Controls: PLUG + Minimalist Plug Icon + User Avatar -->
+      <div class="flex items-center gap-4 lg:gap-5">
+        <button
+          type="button"
+          onclick="triggerVoiceToast('Lexi Hub connected • Neural Sync active')"
+          class="inline-flex items-center gap-2 text-[9.5px] font-medium tracking-[0.14em] uppercase text-[#5c6278] hover:text-[#272a37] transition-colors cursor-pointer"
+        >
+          <span>PLUG</span>
+          <!-- Minimalist Outline Plug / Device Icon -->
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 2.5V5.5M10 2.5V5.5M4.5 5.5H11.5V8.5C11.5 10.433 9.933 12 8 12C6.067 12 4.5 10.433 4.5 8.5V5.5ZM8 12V14.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <!-- Circular User Profile Avatar Badge -->
+        <button
+          type="button"
+          onclick="openPreorderModal()"
+          aria-label="User Profile"
+          class="w-8 h-8 rounded-full p-[1.5px] bg-white/75 shadow-sm hover:scale-105 transition-transform cursor-pointer overflow-hidden"
+        >
+          <svg viewBox="0 0 40 40" class="w-full h-full rounded-full">
+            <defs>
+              <linearGradient id="userBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8a98d8" />
+                <stop offset="100%" stop-color="#d7b4cf" />
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" fill="url(#userBg)" />
+            <!-- Stylized artistic portrait -->
+            <circle cx="20" cy="16" r="6.2" fill="#f5d4c8" />
+            <path d="M13 15C13.5 10 16.5 8.5 20.5 8.5C24.5 8.5 27 10.5 27 15.5C25.5 13.5 15 13.5 13 15Z" fill="#5e548e" />
+            <path d="M10.5 36C11.5 28.5 15 25.5 20 25.5C25 25.5 28.5 28.5 29.5 36H10.5Z" fill="#3a3d5c" />
+            <!-- Glasses accent -->
+            <rect x="15.5" y="14.5" width="3.8" height="2.4" rx="1" stroke="#ffffff" stroke-width="0.9" fill="none" />
+            <rect x="20.7" y="14.5" width="3.8" height="2.4" rx="1" stroke="#ffffff" stroke-width="0.9" fill="none" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3. LEFT SIDEBAR RAIL (Pagination Dots + Bottom-Left Grid Icon) -->
+    <aside class="grid-sidebar-rail">
+      <!-- Top spacer to center pagination dots vertically -->
+      <div class="h-4"></div>
+
+      <!-- Vertical 5-Dot Pagination Indicator (2nd dot active with translucent ring) -->
+      <div id="rail-pagination" class="flex flex-col items-center gap-3.5" role="tablist" aria-label="Showcase Slides">
+        <button type="button" onclick="setSlide(0)" class="rail-dot-btn" aria-label="Slide 1">
+          <span class="rail-dot-core"></span>
+        </button>
+        <button type="button" onclick="setSlide(1)" class="rail-dot-btn active" aria-label="Slide 2 (Active)">
+          <span class="rail-dot-core"></span>
+        </button>
+        <button type="button" onclick="setSlide(2)" class="rail-dot-btn" aria-label="Slide 3">
+          <span class="rail-dot-core"></span>
+        </button>
+        <button type="button" onclick="setSlide(3)" class="rail-dot-btn" aria-label="Slide 4">
+          <span class="rail-dot-core"></span>
+        </button>
+        <button type="button" onclick="setSlide(4)" class="rail-dot-btn" aria-label="Slide 5">
+          <span class="rail-dot-core"></span>
+        </button>
+      </div>
+
+      <!-- Bottom-Left 2x2 Grid Menu Icon -->
+      <button
+        type="button"
+        onclick="openPreorderModal()"
+        aria-label="Open Product Overview Grid"
+        class="p-2 text-white/85 hover:text-white hover:scale-110 transition-all cursor-pointer"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2.2" y="2.2" width="4.4" height="4.4" rx="1.4" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="9.4" y="2.2" width="4.4" height="4.4" rx="1.4" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="2.2" y="9.4" width="4.4" height="4.4" rx="1.4" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="9.4" y="9.4" width="4.4" height="4.4" rx="1.4" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+      </button>
+    </aside>
+
+    <!-- 4. MAIN HERO STAGE -->
+    <section class="grid-main-stage relative">
+
+      <!-- Left Hero Content Column -->
+      <div class="relative z-20 flex flex-col items-start justify-center -mt-4">
+        <!-- Step Indicator: 01 / 08 -->
+        <div class="flex items-baseline mb-5 select-none">
+          <span id="step-current" class="step-number-large">01</span>
+          <span class="step-number-total">/ 08</span>
+        </div>
+
+        <!-- Main Display Headline with Inline 3D Glossy Glass Orb -->
+        <h1 id="hero-headline" class="hero-title mb-4">
+          Your Smart<br />
+          Voice<span id="inline-orb" class="inline-voice-orb" title="Lexi Acoustic Core"></span><br />
+          Assistant
+        </h1>
+
+        <!-- Subcopy -->
+        <p id="hero-subcopy" class="text-[11px] sm:text-[11.5px] leading-[1.62] text-[#54596e] font-normal max-w-[215px] mb-8">
+          Do nothing! just let new Lexi Voice Assistant do it for you.
+        </p>
+
+        <!-- Translucent Glass Pre-Order CTA Button -->
+        <button type="button" onclick="openPreorderModal()" class="preorder-btn">
+          <span>Pre-Order</span>
+          <span class="btn-arrow text-[13px] leading-none ml-6">→</span>
+        </button>
+      </div>
+
+      <!-- Center Spacer (Allows 3D Glass Sculpture Canvas to Shine Unobstructed) -->
+      <div class="hidden md:block h-full pointer-events-none"></div>
+
+      <!-- Right Interactive Voice Command Menu ("Hey Lexi") -->
+      <div class="relative z-20 flex flex-col items-start justify-center md:pl-4 lg:pl-6 mt-4 md:mt-2">
+        <h2 class="font-['Plus_Jakarta_Sans'] text-[15px] font-medium text-[#272a37] tracking-[-0.01em] mb-4">
+          Hey Lexi
+        </h2>
+
+        <ul id="voice-command-list" class="flex flex-col gap-1.5">
+          <li onclick="activateVoiceCommand(this, 'Playing ambient studio visuals in 4K...')" class="voice-cmd-item">
+            <span class="cmd-dash"></span>
+            <svg class="cmd-icon" viewBox="0 0 16 16" fill="none">
+              <polygon points="4,3 13,8 4,13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+            <span>Play Video</span>
+          </li>
+
+          <li onclick="activateVoiceCommand(this, 'Ready — dictate your message to send...')" class="voice-cmd-item">
+            <span class="cmd-dash"></span>
+            <svg class="cmd-icon" viewBox="0 0 16 16" fill="none">
+              <path d="M2.5 4.5H13.5V11.5H5.5L2.5 14V4.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+            </svg>
+            <span>Send Message</span>
+          </li>
+
+          <!-- Default Active Command: Answer Call -->
+          <li onclick="activateVoiceCommand(this, 'Incoming call answered on Lexi spatial audio...')" class="voice-cmd-item active">
+            <span class="cmd-dash"></span>
+            <!-- Minimalist Phone Handset Icon -->
+            <svg class="cmd-icon" viewBox="0 0 16 16" fill="none">
+              <path d="M3.2 2.8H5.8L7.1 5.9L5.4 7.1C6.2 8.7 7.3 9.8 8.9 10.6L10.1 8.9L13.2 10.2V12.8C13.2 13.4 12.7 13.9 12.1 13.9C6.8 13.6 2.4 9.2 2.1 3.9C2.1 3.3 2.6 2.8 3.2 2.8Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Answer Call</span>
+          </li>
+
+          <li onclick="activateVoiceCommand(this, 'You have 2 new neural briefings today.')" class="voice-cmd-item">
+            <span class="cmd-dash"></span>
+            <svg class="cmd-icon" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M8 5.5V8.5M8 10.8H8.01" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span>What's New?</span>
+          </li>
+
+          <li onclick="activateVoiceCommand(this, 'Streaming lossless spatial acoustics...')" class="voice-cmd-item">
+            <span class="cmd-dash"></span>
+            <svg class="cmd-icon" viewBox="0 0 16 16" fill="none">
+              <path d="M6 12V4.5L13 3V10.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="4.5" cy="12" r="1.5" stroke="currentColor" stroke-width="1.3"/>
+              <circle cx="11.5" cy="10.5" r="1.5" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+            <span>Play Music</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Bottom-Right Price Tag -->
+      <div class="absolute bottom-7 right-8 lg:right-11 z-20 text-left select-none">
+        <div class="text-[9.5px] font-medium text-[#7e849b] tracking-wide mb-0.5">Price</div>
+        <div class="font-['Plus_Jakarta_Sans'] text-[#242734] font-bold tracking-tight leading-none flex items-baseline">
+          <span class="text-[11px] font-semibold mr-0.5">$</span>
+          <span class="text-[16px]">1.899</span>
+          <span class="text-[10.5px] font-semibold">,00</span>
+        </div>
+      </div>
+
+      <!-- Simulated Lexi Voice Feedback Toast -->
+      <div id="lexi-toast" class="lexi-voice-toast">
+        <div class="flex items-center gap-[2px] h-3.5">
+          <span class="voice-bar"></span>
+          <span class="voice-bar"></span>
+          <span class="voice-bar"></span>
+          <span class="voice-bar"></span>
+        </div>
+        <span id="lexi-toast-text">Incoming call answered on Lexi spatial audio...</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- INTERACTIVE PRE-ORDER MODAL -->
+  <div id="preorder-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#272a37]/30 backdrop-blur-md" onclick="if(event.target===this) closePreorderModal()">
+    <div class="modal-panel relative w-full max-w-md rounded-2xl bg-gradient-to-br from-[#e8ecf9]/95 via-[#dfe3f5]/95 to-[#ebd7e2]/95 border border-white/80 p-7 text-[#272a37] shadow-2xl">
+      <button
+        type="button"
+        onclick="closePreorderModal()"
+        aria-label="Close modal"
+        class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/50 hover:bg-white/80 border border-white flex items-center justify-center text-xs text-[#272a37] transition-colors cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/60 border border-white text-[10px] font-semibold tracking-[0.12em] uppercase text-[#565b70] mb-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#6875b8]"></span>
+        <span>EDITION 01 / 08</span>
+      </div>
+
+      <h3 class="font-['Plus_Jakarta_Sans'] text-2xl font-semibold tracking-tight mb-2">
+        Reserve Lexi Voice Assistant
+      </h3>
+
+      <p class="text-xs text-[#54596e] leading-relaxed mb-5">
+        Precision-milled optical crystal housing with far-field neural voice recognition and spatial acoustic projection.
+      </p>
+
+      <div class="rounded-xl bg-white/55 border border-white/80 p-4 mb-5 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-semibold text-[#272a37]">Lexi Crystal Core — Studio Edition</div>
+          <div class="text-[11px] text-[#6d738a] mt-0.5">Includes Magnetic Induction Plug &amp; Cloud Sync</div>
+        </div>
+        <div class="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#272a37]">
+          $1.899,00
+        </div>
+      </div>
+
+      <div id="preorder-confirm-banner" class="hidden rounded-xl bg-[#6875b8]/15 border border-[#6875b8]/30 px-4 py-3 text-xs text-[#272a37] font-medium mb-4">
+        ✓ Reservation confirmed! Your priority allocation #LX-0108 is reserved.
+      </div>
+
+      <div class="flex items-center justify-end gap-3">
+        <button
+          type="button"
+          onclick="closePreorderModal()"
+          class="px-4 py-2.5 rounded-lg bg-white/50 hover:bg-white/80 border border-white text-xs font-medium text-[#54596e] transition-colors cursor-pointer"
+        >
+          Close
+        </button>
+        <button
+          type="button"
+          onclick="confirmPreorder()"
+          class="px-5 py-2.5 rounded-lg bg-[#272a37] hover:bg-[#383c4f] text-white text-xs font-medium shadow-md transition-all cursor-pointer"
+        >
+          Confirm Pre-Order →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. PHOTOREALISTIC 3D REFRACTIVE GLASS SCULPTURE RENDERER (HTML5 CANVAS)
+     * Renders the exact centerpiece composition from image_8c971e.jpg:
+     *   - Soft diffused studio floor shadows & caustics
+     *   - Lower-Left Tilted Clear Glass Torus (Ring)
+     *   - Central Faceted Hexagonal Crystal Prism
+     *   - Upper-Left Frosted Translucent Glass Sphere
+     *   - Upper-Right Angled Cylindrical Glass Rod
+     *   - Top Floating Water/Glass Droplet
+     * ============================================================================
+     */
+    const sculptureCanvas = document.getElementById('glass-sculpture-canvas');
+    let pointerX = 0;
+    let pointerY = 0;
+    let targetPointerX = 0;
+    let targetPointerY = 0;
+    let slideAngleOffset = 0;
+
+    function renderGlassSculpture() {
+      if (!sculptureCanvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = sculptureCanvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+
+      if (sculptureCanvas.width !== Math.round(w * dpr) || sculptureCanvas.height !== Math.round(h * dpr)) {
+        sculptureCanvas.width = Math.round(w * dpr);
+        sculptureCanvas.height = Math.round(h * dpr);
+      }
+
+      const ctx = sculptureCanvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      // Center anchor of the sculpture slightly right of center (matching reference layout)
+      const cx = w * 0.525 + pointerX * 12;
+      const cy = h * 0.495 + pointerY * 8;
+      const scale = Math.min(w / 1120, h / 670);
+
+      // -----------------------------------------------------------------------
+      // LAYER 0: SOFT DIFFUSED STUDIO FLOOR SHADOWS & CAUSTICS
+      // -----------------------------------------------------------------------
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      // Left sweeping soft shadow cast on floor
+      const leftFloorShadow = ctx.createRadialGradient(-240, 212, 10, -240, 212, 195);
+      leftFloorShadow.addColorStop(0, 'rgba(135, 146, 192, 0.34)');
+      leftFloorShadow.addColorStop(0.55, 'rgba(155, 166, 208, 0.16)');
+      leftFloorShadow.addColorStop(1, 'rgba(155, 166, 208, 0)');
+      ctx.fillStyle = leftFloorShadow;
+      ctx.beginPath();
+      ctx.ellipse(-240, 214, 195, 32, -0.04, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Contact shadow directly beneath torus & hexagonal crystal base
+      const coreContactShadow = ctx.createRadialGradient(-30, 226, 8, -30, 226, 165);
+      coreContactShadow.addColorStop(0, 'rgba(104, 114, 162, 0.38)');
+      coreContactShadow.addColorStop(0.5, 'rgba(134, 144, 188, 0.18)');
+      coreContactShadow.addColorStop(1, 'rgba(134, 144, 188, 0)');
+      ctx.fillStyle = coreContactShadow;
+      ctx.beginPath();
+      ctx.ellipse(-30, 228, 165, 22, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle bright caustic glow on floor under torus
+      const floorCaustic = ctx.createRadialGradient(-105, 224, 2, -105, 224, 65);
+      floorCaustic.addColorStop(0, 'rgba(255, 255, 255, 0.65)');
+      floorCaustic.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = floorCaustic;
+      ctx.beginPath();
+      ctx.ellipse(-105, 224, 65, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // -----------------------------------------------------------------------
+      // LAYER 1: LOWER-LEFT TILTED CLEAR GLASS TORUS (RING)
+      // -----------------------------------------------------------------------
+      ctx.save();
+      ctx.translate(cx - 102 * scale + pointerX * 5, cy + 122 * scale + pointerY * 4);
+      ctx.scale(scale, scale);
+      ctx.rotate(-0.76 + slideAngleOffset * 0.08);
+
+      // Draw thick refractive torus ring using outer & inner ellipses (even-odd ring path)
+      function traceTorusRing(rxOuter, ryOuter, rxInner, ryInner) {
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rxOuter, ryOuter, 0, 0, Math.PI * 2, false);
+        ctx.ellipse(0, 0, rxInner, ryInner, 0, 0, Math.PI * 2, true);
+        ctx.closePath();
+      }
+
+      // Base translucent glass body
+      const torusBodyGrad = ctx.createLinearGradient(-115, -55, 115, 55);
+      torusBodyGrad.addColorStop(0.0, 'rgba(138, 148, 196, 0.62)');
+      torusBodyGrad.addColorStop(0.28, 'rgba(235, 240, 255, 0.45)');
+      torusBodyGrad.addColorStop(0.55, 'rgba(176, 186, 228, 0.38)');
+      torusBodyGrad.addColorStop(0.82, 'rgba(255, 255, 255, 0.78)');
+      torusBodyGrad.addColorStop(1.0, 'rgba(110, 120, 168, 0.65)');
+
+      traceTorusRing(116, 54, 76, 30);
+      ctx.fillStyle = torusBodyGrad;
+      ctx.fill();
+
+      // Clip inside torus to paint internal refractive dark/bright wall bands
+      ctx.save();
+      ctx.clip();
+
+      // Dark slate-violet refractive inner core band (gives thick optical glass realism)
+      ctx.strokeStyle = 'rgba(72, 80, 124, 0.56)';
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.ellipse(0, 2, 98, 43, 0, 0.25, Math.PI * 1.15);
+      ctx.stroke();
+
+      // Secondary internal refraction band
+      ctx.strokeStyle = 'rgba(98, 108, 156, 0.42)';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.ellipse(-4, -3, 104, 47, 0, Math.PI * 1.1, Math.PI * 1.85);
+      ctx.stroke();
+
+      // Bright white caustic ribbon inside glass wall
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+      ctx.lineWidth = 5.5;
+      ctx.beginPath();
+      ctx.ellipse(0, -1, 95, 41, 0, -0.35, 0.85);
+      ctx.stroke();
+
+      // Lower-left specular glass caustic arc
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.82)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(0, 1, 96, 42, 0, 2.2, 3.05);
+      ctx.stroke();
+      ctx.restore();
+
+      // Crisp outer & inner rim highlights
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 116, 54, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(92, 102, 148, 0.45)';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 76, 30, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // -----------------------------------------------------------------------
+      // LAYER 2: CENTRAL FACETED HEXAGONAL CRYSTAL PRISM
+      // -----------------------------------------------------------------------
+      ctx.save();
+      ctx.translate(cx + 12 * scale, cy + 78 * scale);
+      ctx.scale(scale, scale);
+      ctx.rotate(slideAngleOffset * 0.04);
+
+      // Isometric Hexagonal Crystal Vertices (matching faceted angles in reference)
+      const V = {
+        top:        { x: -4,   y: -124 },
+        topRight:   { x: 102,  y: -58 },
+        botRight:   { x: 102,  y: 66 },
+        bottom:     { x: -2,   y: 132 },
+        botLeft:    { x: -108, y: 66 },
+        topLeft:    { x: -108, y: -58 },
+        // Inner refractive facet vertices
+        inTop:      { x: -2,   y: -52 },
+        inRight:    { x: 46,   y: -20 },
+        inCenter:   { x: -2,   y: 12 },
+        inLeft:     { x: -52,  y: -20 },
+        inBotLeft:  { x: -46,  y: 48 },
+        inBotRight: { x: 46,   y: 48 }
+      };
+
+      // Helper to fill polygon facet
+      function fillFacet(pts, fillStyle, strokeStyle) {
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) {
+          ctx.lineTo(pts[i].x, pts[i].y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = fillStyle;
+        ctx.fill();
+        if (strokeStyle) {
+          ctx.strokeStyle = strokeStyle;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      // Base translucent crystal silhouette
+      fillFacet(
+        [V.top, V.topRight, V.botRight, V.bottom, V.botLeft, V.topLeft],
+        'rgba(222, 228, 248, 0.58)'
+      );
+
+      // Facet 1: Top-Left Luminous White Crown Plane
+      const fTopLeftGrad = ctx.createLinearGradient(-90, -110, 30, -30);
+      fTopLeftGrad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+      fTopLeftGrad.addColorStop(1, 'rgba(225, 231, 250, 0.68)');
+      fillFacet([V.top, V.topRight, V.inRight, V.inTop, V.topLeft], fTopLeftGrad, 'rgba(255,255,255,0.65)');
+
+      // Facet 2: Left Vertical Translucent Frosted Wall
+      const fLeftWallGrad = ctx.createLinearGradient(-108, -58, -45, 66);
+      fLeftWallGrad.addColorStop(0, 'rgba(248, 250, 255, 0.88)');
+      fLeftWallGrad.addColorStop(1, 'rgba(196, 204, 236, 0.72)');
+      fillFacet([V.topLeft, V.inTop, V.inCenter, V.inBotLeft, V.botLeft], fLeftWallGrad, 'rgba(255,255,255,0.5)');
+
+      // Facet 3: Center Diamond Specular Bridge (Bright white highlight)
+      const fCenterGrad = ctx.createLinearGradient(-40, -40, 45, 35);
+      fCenterGrad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+      fCenterGrad.addColorStop(1, 'rgba(232, 237, 252, 0.78)');
+      fillFacet([V.inTop, V.inRight, V.inCenter, V.inLeft], fCenterGrad, 'rgba(255,255,255,0.8)');
+
+      // Facet 4: Right-Upper Refractive Periwinkle-Violet Plane
+      const fRightUpperGrad = ctx.createLinearGradient(0, -40, 102, 40);
+      fRightUpperGrad.addColorStop(0, 'rgba(188, 196, 232, 0.62)');
+      fRightUpperGrad.addColorStop(1, 'rgba(154, 164, 208, 0.74)');
+      fillFacet([V.topRight, V.botRight, V.inBotRight, V.inCenter, V.inRight], fRightUpperGrad, 'rgba(255,255,255,0.45)');
+
+      // Facet 5: Lower-Left Frosted Wedge
+      const fBotLeftGrad = ctx.createLinearGradient(-108, 66, -2, 132);
+      fBotLeftGrad.addColorStop(0, 'rgba(218, 224, 246, 0.76)');
+      fBotLeftGrad.addColorStop(1, 'rgba(164, 174, 216, 0.68)');
+      fillFacet([V.botLeft, V.inBotLeft, V.inCenter, V.bottom], fBotLeftGrad, 'rgba(255,255,255,0.4)');
+
+      // Facet 6: Deep Refractive Dark Slate-Indigo Wedge at Bottom-Right (Signature contrast!)
+      const fDarkPrismGrad = ctx.createLinearGradient(0, 12, 85, 115);
+      fDarkPrismGrad.addColorStop(0, 'rgba(122, 130, 174, 0.78)');
+      fDarkPrismGrad.addColorStop(0.55, 'rgba(78, 84, 126, 0.88)');
+      fDarkPrismGrad.addColorStop(1, 'rgba(56, 60, 96, 0.92)');
+      fillFacet([V.inCenter, V.inBotRight, V.botRight, V.bottom], fDarkPrismGrad, 'rgba(255,255,255,0.35)');
+
+      // Crisp Internal Caustic Edge Highlight Line
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(V.topLeft.x, V.topLeft.y);
+      ctx.lineTo(V.inCenter.x, V.inCenter.y);
+      ctx.lineTo(V.topRight.x, V.topRight.y);
+      ctx.moveTo(V.inCenter.x, V.inCenter.y);
+      ctx.lineTo(V.bottom.x, V.bottom.y);
+      ctx.stroke();
+
+      ctx.restore();
+
+      // -----------------------------------------------------------------------
+      // LAYER 3: UPPER-LEFT FROSTED TRANSLUCENT GLASS SPHERE
+      // -----------------------------------------------------------------------
+      ctx.save();
+      const sphereX = cx - 44 * scale - pointerX * 4;
+      const sphereY = cy - 66 * scale - pointerY * 4;
+      const sphereR = 68 * scale;
+
+      // Soft shadow cast by sphere onto crystal prism
+      const sphereCastShadow = ctx.createRadialGradient(
+        sphereX + 18 * scale, sphereY + 26 * scale, 4,
+        sphereX + 18 * scale, sphereY + 26 * scale, sphereR * 1.15
+      );
+      sphereCastShadow.addColorStop(0, 'rgba(116, 126, 174, 0.34)');
+      sphereCastShadow.addColorStop(1, 'rgba(116, 126, 174, 0)');
+      ctx.fillStyle = sphereCastShadow;
+      ctx.beginPath();
+      ctx.arc(sphereX + 18 * scale, sphereY + 26 * scale, sphereR * 1.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Main Frosted Glass Orb Body
+      const orbGrad = ctx.createRadialGradient(
+        sphereX - sphereR * 0.35, sphereY - sphereR * 0.35, sphereR * 0.08,
+        sphereX, sphereY, sphereR
+      );
+      orbGrad.addColorStop(0.0, 'rgba(255, 255, 255, 0.94)');
+      orbGrad.addColorStop(0.32, 'rgba(232, 237, 253, 0.72)');
+      orbGrad.addColorStop(0.68, 'rgba(176, 186, 226, 0.56)');
+      orbGrad.addColorStop(0.90, 'rgba(136, 146, 194, 0.68)');
+      orbGrad.addColorStop(1.0, 'rgba(245, 248, 255, 0.92)');
+
+      ctx.fillStyle = orbGrad;
+      ctx.beginPath();
+      ctx.arc(sphereX, sphereY, sphereR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Internal Caustic Crescent Reflection near Bottom-Right of Sphere
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(sphereX, sphereY, sphereR * 0.94, 0, Math.PI * 2);
+      ctx.clip();
+
+      const innerCaustic = ctx.createRadialGradient(
+        sphereX + sphereR * 0.25, sphereY + sphereR * 0.42, 2,
+        sphereX + sphereR * 0.25, sphereY + sphereR * 0.42, sphereR * 0.62
+      );
+      innerCaustic.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
+      innerCaustic.addColorStop(0.6, 'rgba(235, 240, 255, 0.25)');
+      innerCaustic.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = innerCaustic;
+      ctx.beginPath();
+      ctx.arc(sphereX + sphereR * 0.25, sphereY + sphereR * 0.42, sphereR * 0.62, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Crisp Rim Outline
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(sphereX, sphereY, sphereR, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // -----------------------------------------------------------------------
+      // LAYER 4: UPPER-RIGHT ANGLED GLASS CYLINDER
+      // -----------------------------------------------------------------------
+      ctx.save();
+      ctx.translate(cx + 82 * scale + pointerX * 6, cy - 82 * scale - pointerY * 5);
+      ctx.scale(scale, scale);
+      ctx.rotate(-0.68 - slideAngleOffset * 0.05); // Tilted diagonally (~ -39 deg)
+
+      const cylW = 92;
+      const cylH = 192;
+      const capRy = 22;
+
+      // Cylindrical Glass Wall Gradient (Horizontal linear refraction bands)
+      const cylBodyGrad = ctx.createLinearGradient(-cylW / 2, 0, cylW / 2, 0);
+      cylBodyGrad.addColorStop(0.0, 'rgba(255, 255, 255, 0.88)');
+      cylBodyGrad.addColorStop(0.14, 'rgba(166, 176, 220, 0.52)');
+      cylBodyGrad.addColorStop(0.32, 'rgba(255, 255, 255, 0.84)');
+      cylBodyGrad.addColorStop(0.55, 'rgba(192, 200, 238, 0.36)');
+      cylBodyGrad.addColorStop(0.78, 'rgba(134, 144, 192, 0.54)');
+      cylBodyGrad.addColorStop(0.92, 'rgba(255, 255, 255, 0.88)');
+      cylBodyGrad.addColorStop(1.0, 'rgba(155, 165, 210, 0.65)');
+
+      // Cylinder Body Path
+      ctx.beginPath();
+      ctx.moveTo(-cylW / 2, -cylH / 2);
+      ctx.lineTo(-cylW / 2, cylH / 2);
+      ctx.ellipse(0, cylH / 2, cylW / 2, capRy, 0, Math.PI, 0, true);
+      ctx.lineTo(cylW / 2, -cylH / 2);
+      ctx.ellipse(0, -cylH / 2, cylW / 2, capRy, 0, 0, Math.PI, true);
+      ctx.closePath();
+
+      ctx.fillStyle = cylBodyGrad;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.82)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // Top Circular Glass End-Cap
+      const topCapGrad = ctx.createLinearGradient(-cylW / 2, -cylH / 2 - capRy, cylW / 2, -cylH / 2 + capRy);
+      topCapGrad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+      topCapGrad.addColorStop(0.55, 'rgba(210, 218, 246, 0.65)');
+      topCapGrad.addColorStop(1, 'rgba(164, 174, 218, 0.78)');
+
+      ctx.beginPath();
+      ctx.ellipse(0, -cylH / 2, cylW / 2, capRy, 0, 0, Math.PI * 2);
+      ctx.fillStyle = topCapGrad;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Bottom Refractive Rim Arc
+      ctx.beginPath();
+      ctx.ellipse(0, cylH / 2, cylW / 2, capRy, 0, 0.05, Math.PI - 0.05);
+      ctx.strokeStyle = 'rgba(102, 112, 158, 0.52)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      ctx.restore();
+
+      // -----------------------------------------------------------------------
+      // LAYER 5: TOP FLOATING GLASS DROPLET
+      // -----------------------------------------------------------------------
+      ctx.save();
+      const dropX = cx - 22 * scale + pointerX * 9;
+      const dropY = cy - 220 * scale + pointerY * 7;
+      const dropR = 22 * scale;
+
+      const dropGrad = ctx.createRadialGradient(
+        dropX - dropR * 0.3, dropY - dropR * 0.35, dropR * 0.08,
+        dropX, dropY, dropR
+      );
+      dropGrad.addColorStop(0.0, 'rgba(255, 255, 255, 0.98)');
+      dropGrad.addColorStop(0.35, 'rgba(222, 230, 252, 0.58)');
+      dropGrad.addColorStop(0.75, 'rgba(138, 148, 196, 0.56)');
+      dropGrad.addColorStop(0.92, 'rgba(84, 92, 138, 0.68)');
+      dropGrad.addColorStop(1.0, 'rgba(255, 255, 255, 0.95)');
+
+      ctx.fillStyle = dropGrad;
+      ctx.beginPath();
+      ctx.arc(dropX, dropY, dropR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Crisp specular highlight dot on droplet
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+      ctx.beginPath();
+      ctx.ellipse(dropX - dropR * 0.32, dropY - dropR * 0.34, dropR * 0.24, dropR * 0.14, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bottom caustic crescent inside droplet
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(dropX, dropY, dropR * 0.78, 0.35, Math.PI - 0.35);
+      ctx.stroke();
+
+      ctx.restore();
+      ctx.restore();
+    }
+
+    // Smooth Parallax Animation Loop
+    function animateSculpture() {
+      pointerX += (targetPointerX - pointerX) * 0.08;
+      pointerY += (targetPointerY - pointerY) * 0.08;
+      renderGlassSculpture();
+      requestAnimationFrame(animateSculpture);
+    }
+
+    const lexiCard = document.getElementById('lexi-card');
+    lexiCard.addEventListener('mousemove', (e) => {
+      const rect = lexiCard.getBoundingClientRect();
+      targetPointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      targetPointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    });
+
+    lexiCard.addEventListener('mouseleave', () => {
+      targetPointerX = 0;
+      targetPointerY = 0;
+    });
+
+    window.addEventListener('load', () => {
+      renderGlassSculpture();
+      animateSculpture();
+    });
+    window.addEventListener('resize', renderGlassSculpture);
+
+    /**
+     * ============================================================================
+     * 2. INTERACTIVE VOICE COMMANDS ("Hey Lexi")
+     * ============================================================================
+     */
+    let toastTimeout = null;
+
+    function triggerVoiceToast(message) {
+      const toast = document.getElementById('lexi-toast');
+      const toastText = document.getElementById('lexi-toast-text');
+      const inlineOrb = document.getElementById('inline-orb');
+
+      toastText.textContent = message;
+      toast.classList.add('visible');
+      inlineOrb.style.transform = 'scale(1.16)';
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('visible');
+        inlineOrb.style.transform = 'scale(1)';
+      }, 2800);
+    }
+
+    function activateVoiceCommand(element, responseText) {
+      document.querySelectorAll('#voice-command-list .voice-cmd-item').forEach((item) => {
+        item.classList.remove('active');
+      });
+      element.classList.add('active');
+      triggerVoiceToast(responseText);
+    }
+
+    /**
+     * ============================================================================
+     * 3. LEFT RAIL PAGINATION & SLIDE CONTENT SWITCHING
+     * ============================================================================
+     */
+    const slidesData = [
+      {
+        num: '01',
+        angle: 0,
+        subcopy: 'Do nothing! just let new Lexi Voice Assistant do it for you.'
+      },
+      {
+        num: '01',
+        angle: 0,
+        subcopy: 'Do nothing! just let new Lexi Voice Assistant do it for you.'
+      },
+      {
+        num: '02',
+        angle: 0.35,
+        subcopy: 'Optical crystal housing engineered for 360° far-field voice clarity.'
+      },
+      {
+        num: '03',
+        angle: -0.35,
+        subcopy: 'Instant neural responses with zero latency across every connected room.'
+      },
+      {
+        num: '04',
+        angle: 0.65,
+        subcopy: 'Seamless spatial audio & smart home orchestration with a single whisper.'
+      }
+    ];
+
+    function setSlide(index) {
+      const buttons = document.querySelectorAll('#rail-pagination .rail-dot-btn');
+      buttons.forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+
+      const data = slidesData[index] || slidesData[1];
+      document.getElementById('step-current').textContent = data.num;
+      document.getElementById('hero-subcopy').textContent = data.subcopy;
+      slideAngleOffset = data.angle;
+    }
+
+    function selectNavTab(btn, label) {
+      document.querySelectorAll('.nav-link').forEach((el) => el.classList.remove('active'));
+      btn.classList.add('active');
+      triggerVoiceToast(`Viewing Lexi ${label} specifications`);
+    }
+
+    function resetShowcase(e) {
+      if (e) e.preventDefault();
+      document.querySelectorAll('.nav-link').forEach((el) => el.classList.remove('active'));
+      setSlide(1);
+    }
+
+    /**
+     * ============================================================================
+     * 4. PRE-ORDER MODAL HANDLERS
+     * ============================================================================
+     */
+    function openPreorderModal() {
+      document.getElementById('preorder-confirm-banner').classList.add('hidden');
+      document.getElementById('preorder-modal').classList.add('open');
+    }
+
+    function closePreorderModal() {
+      document.getElementById('preorder-modal').classList.remove('open');
+    }
+
+    function confirmPreorder() {
+      document.getElementById('preorder-confirm-banner').classList.remove('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePreorderModal();
+    });
+  </script>
+</body>
+</html>

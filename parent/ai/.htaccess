@@ -1,0 +1,5 @@
+Options -Indexes
+
+<FilesMatch "^(api\.txt|training_images\.json)$">
+    Require all denied
+</FilesMatch>

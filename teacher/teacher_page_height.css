@@ -1,0 +1,31 @@
+@media (min-width: 768px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    height: 100vh;
+    min-height: 0;
+  }
+
+  body > :first-child {
+    max-height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+}
+
+@media print {
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body > :first-child {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}

@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="icon" type="image/png" href="/nyacyina/icon/image.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mindora — Liquid Glass UI-Kit</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Mindora Color Palette from Image */
+      --sage: #5E8B7E;
+      --sage-hover: #4f796d;
+      --sage-active: #3c6056;
+      --sky: #A7C7E7;
+      --slate-dark: #2F3E46;
+      --mist-white: #F1F5F4;
+      --blush: #EBAEB7;
+      --blush-hover: #df9ba6;
+      --blush-active: #cf8591;
+
+      /* Liquid Glass Surfaces */
+      --glass-light: rgba(241, 245, 244, 0.58);
+      --glass-mid: rgba(241, 245, 244, 0.34);
+      --glass-dark: rgba(47, 62, 70, 0.44);
+      --glass-border: rgba(255, 255, 255, 0.52);
+      --glass-border-subtle: rgba(255, 255, 255, 0.28);
+      --glass-shadow: 0 14px 36px rgba(24, 38, 44, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'DM Sans', 'Inter', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 28px;
+      color: var(--mist-white);
+      /* Misty Mountain Lake & Forest Atmospheric Backdrop */
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 245, 238, 0.85) 0%, rgba(218, 229, 232, 0.5) 35%, transparent 65%),
+        linear-gradient(165deg, #d7e3e6 0%, #9ab3ba 28%, #547278 58%, #2b3e44 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Misty Mountain & Water Ripples */
+    .mist-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .mist-mountain-1 {
+      position: absolute;
+      bottom: -8%;
+      left: -10%;
+      width: 75%;
+      height: 55%;
+      background: linear-gradient(180deg, rgba(64, 93, 99, 0.55), rgba(33, 49, 54, 0.85));
+      clip-path: polygon(0 100%, 0 38%, 35% 15%, 72% 48%, 100% 25%, 100% 100%);
+      filter: blur(8px);
+    }
+
+    .mist-mountain-2 {
+      position: absolute;
+      top: 18%;
+      right: -8%;
+      width: 65%;
+      height: 50%;
+      background: linear-gradient(180deg, rgba(118, 146, 152, 0.45), rgba(47, 62, 70, 0.75));
+      clip-path: polygon(10% 100%, 48% 12%, 85% 42%, 100% 20%, 100% 100%);
+      filter: blur(12px);
+    }
+
+    .uikit-wrapper {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Reusable Liquid Glass Module */
+    .glass-box {
+      background: var(--glass-mid);
+      backdrop-filter: blur(22px) saturate(135%);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      box-shadow: var(--glass-shadow);
+      padding: 20px;
+      position: relative;
+    }
+
+    .glass-box.light {
+      background: var(--glass-light);
+      color: var(--slate-dark);
+    }
+
+    .glass-box.dark {
+      background: var(--glass-dark);
+      color: var(--mist-white);
+    }
+
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    /* ==================== TOP ROW: BRAND, PALETTE, TYPOGRAPHY ==================== */
+    .top-header-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .brand-hero {
+      padding: 8px 6px;
+      color: var(--slate-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lotus-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--sage);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(94, 139, 126, 0.35), inset 0 1px 1px rgba(255,255,255,0.6);
+    }
+
+    .hero-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--slate-dark);
+      margin-top: 14px;
+    }
+
+    .hero-title span {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 42px;
+      color: #4f666c;
+    }
+
+    .hero-desc {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #3b4d54;
+      margin-top: 10px;
+    }
+
+    /* Color Swatches */
+    .swatches-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .swatch-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .swatch-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+      transition: transform 0.2s ease;
+    }
+
+    .swatch-item:hover .swatch-circle { transform: scale(1.08); }
+    .swatch-hex { font-size: 11px; font-weight: 600; color: var(--slate-dark); }
+
+    /* Typography Showcase */
+    .typo-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      color: var(--slate-dark);
+    }
+
+    .typo-big {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .typo-sample {
+      font-size: 11.5px;
+      line-height: 1.45;
+      margin-top: 10px;
+      opacity: 0.88;
+    }
+
+    /* ==================== MIDDLE GRID: 1. BUTTONS, 2. INPUTS, 3. CONTROLS & 4. SLIDER ==================== */
+    .mid-controls-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr 0.85fr;
+      gap: 18px;
+    }
+
+    /* 1. Buttons Matrix */
+    .btn-matrix {
+      display: grid;
+      grid-template-columns: 95px repeat(4, 1fr);
+      gap: 10px;
+      align-items: center;
+      color: var(--slate-dark);
+    }
+
+    .matrix-head {
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      color: #3f5259;
+    }
+
+    .matrix-row-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .matrix-row-label small {
+      display: block;
+      font-weight: 400;
+      font-size: 10px;
+      opacity: 0.75;
+    }
+
+    .m-btn {
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .m-btn.primary { background: var(--sage); color: #fff; }
+    .m-btn.primary.hover { background: var(--sage-hover); box-shadow: 0 4px 12px rgba(94,139,126,0.35); }
+    .m-btn.primary.active { background: var(--sage-active); transform: scale(0.97); }
+    .m-btn.primary.disabled { background: rgba(94, 139, 126, 0.35); color: rgba(255,255,255,0.65); cursor: not-allowed; }
+
+    .m-btn.secondary { background: var(--blush); color: #fff; }
+    .m-btn.secondary.hover { background: var(--blush-hover); }
+    .m-btn.secondary.active { background: var(--blush-active); }
+    .m-btn.secondary.disabled { background: rgba(235, 174, 183, 0.38); color: rgba(255,255,255,0.65); cursor: not-allowed; }
+
+    .m-btn.ghost { background: transparent; border-color: transparent; color: var(--slate-dark); }
+    .m-btn.ghost.hover { background: rgba(255,255,255,0.35); }
+    .m-btn.ghost.active { background: rgba(47,62,70,0.15); }
+    .m-btn.ghost.disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .icon-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.65);
+      background: var(--sage);
+      color: #fff;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+
+    .icon-circle-btn.dark { background: var(--slate-dark); }
+    .icon-circle-btn.disabled { background: rgba(255,255,255,0.35); color: rgba(255,255,255,0.7); }
+
+    /* 2. Input Fields */
+    .input-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 10.5px;
+      margin-bottom: 4px;
+      opacity: 0.9;
+    }
+
+    .glass-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      font-size: 12px;
+      color: #fff;
+    }
+
+    .glass-input-wrap.focused {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 0 2px rgba(167, 199, 231, 0.35);
+    }
+
+    .glass-input-wrap.error {
+      border-color: var(--blush);
+      background: rgba(235, 174, 183, 0.18);
+    }
+
+    .glass-input-wrap input, .glass-textarea {
+      width: 100%;
+      border: none;
+      background: transparent;
+      outline: none;
+      color: #fff;
+      font-size: 12px;
+    }
+
+    .glass-input-wrap input::placeholder, .glass-textarea::placeholder {
+      color: rgba(241, 245, 244, 0.72);
+    }
+
+    .error-hint {
+      font-size: 10px;
+      color: #ffd1d8;
+      margin-top: 3px;
+    }
+
+    /* 3. Toggles, Checkboxes, Radios + 4. Slider */
+    .right-stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    .switch {
+      width: 42px;
+      height: 23px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .switch.on {
+      background: var(--sage);
+    }
+
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.25s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .switch.on::after {
+      transform: translateX(19px);
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .check-label input {
+      accent-color: var(--sage);
+      width: 15px;
+      height: 15px;
+    }
+
+    /* 4. Slider */
+    .slider-wrap input[type="range"] {
+      width: 100%;
+      accent-color: #ffffff;
+      cursor: pointer;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    /* ==================== LOWER GRID: 5. CARDS, 6. MOOD, 7. CHIPS ==================== */
+    .lower-cards-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1.75fr;
+      gap: 18px;
+    }
+
+    .meditation-cards-3 {
+      display: grid;
+      grid-template-columns: 1.15fr 1.15fr 1fr;
+      gap: 12px;
+    }
+
+    .med-card {
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 215px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .med-card.mist-lake {
+      background: linear-gradient(180deg, rgba(226,236,239,0.75) 0%, rgba(125,154,160,0.7) 55%, rgba(65,92,98,0.88) 100%);
+    }
+
+    .med-card.progress-card {
+      background: rgba(54, 73, 80, 0.58);
+    }
+
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 56px;
+      gap: 5px;
+      margin: 10px 0 4px;
+    }
+
+    .mini-bars span {
+      flex: 1;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.45);
+    }
+
+    .mini-bars span.tall { background: #ffffff; }
+
+    .sleep-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sleep-card {
+      flex: 1;
+      border-radius: 15px;
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,0.4);
+      background: linear-gradient(145deg, rgba(47, 62, 70, 0.78), rgba(84, 114, 120, 0.65));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .play-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--slate-dark);
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    /* 6. Mood Rating Component */
+    .mood-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mood-faces {
+      display: flex;
+      gap: 14px;
+    }
+
+    .mood-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      opacity: 0.78;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .mood-item:hover, .mood-item.selected {
+      transform: translateY(-3px);
+      opacity: 1;
+    }
+
+    .mood-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.75);
+      background: rgba(255,255,255,0.22);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .mood-item.selected .mood-circle {
+      background: var(--sage);
+      border-color: #fff;
+    }
+
+    /* 7. Chips / Tags */
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip-tag {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.5);
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip-tag.active, .chip-tag:hover {
+      background: var(--sage);
+      border-color: #fff;
+    }
+
+    /* ==================== SECTION 8 & 9: NAVIGATION & ICONS ==================== */
+    .nav-icons-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+    }
+
+    .nav-subgrid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.8fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .bottom-nav-pill {
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 8px;
+      border-radius: 15px;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.42);
+      font-size: 10.5px;
+      text-align: center;
+    }
+
+    .stepper-dots {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      font-size: 10.5px;
+      text-align: center;
+    }
+
+    .step-bubble {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.6);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 4px;
+      font-weight: 700;
+    }
+
+    .step-bubble.done { background: var(--sage); }
+
+    .icons-grid-15 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      text-align: center;
+      font-size: 10px;
+    }
+
+    .icon-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      opacity: 0.9;
+    }
+
+    /* ==================== SECTION 10 & 13: MODALS & ILLUSTRATIONS ==================== */
+    .modals-illus-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+    }
+
+    .modals-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .modal-card {
+      border-radius: 16px;
+      padding: 16px 12px;
+      background: rgba(47, 62, 70, 0.55);
+      border: 1px solid rgba(255,255,255,0.45);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.6);
+      display: grid;
+      place-items: center;
+      margin: 0 auto;
+      font-size: 16px;
+    }
+
+    .duration-opt {
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .duration-opt.active {
+      background: rgba(255,255,255,0.35);
+      font-weight: 700;
+    }
+
+    /* 13. Botanical & Zen Illustrations */
+    .illus-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .illus-card {
+      height: 158px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.55);
+      overflow: hidden;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    /* ==================== SECTION 11 & 12: BADGES & PROGRESS BAR + FOOTER ==================== */
+    .badges-progress-row {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 18px;
+    }
+
+    .badge-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .badge-pill.pink { background: var(--blush); }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.25);
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .progress-fill {
+      width: 35%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--sage), #a8e0d1);
+      border-radius: 999px;
+    }
+
+    .footer-pillars {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      padding: 14px 20px;
+      font-size: 11.5px;
+    }
+
+    .pillar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 1120px) {
+      .top-header-grid, .mid-controls-grid, .lower-cards-grid, .nav-icons-grid, .modals-illus-grid, .badges-progress-row {
+        grid-template-columns: 1fr;
+      }
+      .footer-pillars { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Atmospheric Mountain Mist & Water Backdrop -->
+  <div class="mist-backdrop">
+    <div class="mist-mountain-1"></div>
+    <div class="mist-mountain-2"></div>
+  </div>
+
+  <div class="uikit-wrapper">
+
+    <!-- TOP ROW: BRAND HERO + COLOR PALETTE + TYPOGRAPHY -->
+    <div class="top-header-grid">
+      <!-- Brand Header -->
+      <div class="brand-hero">
+        <div>
+          <div class="brand-top">
+            <div class="lotus-badge">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3c-2.5 3.5-3.5 6.5-3.5 9.5 0 2.5 1.5 4.5 3.5 5.5 2-1 3.5-3 3.5-5.5 0-3-1-6-3.5-9.5z"/>
+                <path d="M5 11c0 4 2.8 6.5 7 7-1-3.5-3.2-5.8-7-7z"/>
+                <path d="M19 11c0 4-2.8 6.5-7 7 1-3.5 3.2-5.8 7-7z"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-weight:700; font-size:15px; letter-spacing:0.6px;">MINDORA</div>
+              <div style="font-size:11px; opacity:0.8;">Медитация и осознанность</div>
+            </div>
+          </div>
+
+          <h1 class="hero-title">UI-KIT <span>Mindora</span></h1>
+        </div>
+
+        <p class="hero-desc">
+          Набор компонентов для приложения о медитации и ментальном здоровье
+        </p>
+      </div>
+
+      <!-- Color Palette -->
+      <div class="glass-box light">
+        <span class="section-label">ЦВЕТОВАЯ ПАЛИТРА</span>
+        <div class="swatches-row">
+          <div class="swatch-item" onclick="copyHex('#5E8B7E')">
+            <div class="swatch-circle" style="background:#5E8B7E;"></div>
+            <span class="swatch-hex">#5E8B7E</span>
+          </div>
+          <div class="swatch-item" onclick="copyHex('#A7C7E7')">
+            <div class="swatch-circle" style="background:#A7C7E7;"></div>
+            <span class="swatch-hex">#A7C7E7</span>
+          </div>
+          <div class="swatch-item" onclick="copyHex('#2F3E46')">
+            <div class="swatch-circle" style="background:#2F3E46;"></div>
+            <span class="swatch-hex">#2F3E46</span>
+          </div>
+          <div class="swatch-item" onclick="copyHex('#F1F5F4')">
+            <div class="swatch-circle" style="background:#F1F5F4;"></div>
+            <span class="swatch-hex">#F1F5F4</span>
+          </div>
+          <div class="swatch-item" onclick="copyHex('#EBAEB7')">
+            <div class="swatch-circle" style="background:#EBAEB7;"></div>
+            <span class="swatch-hex">#EBAEB7</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typography -->
+      <div class="glass-box light">
+        <span class="section-label">ТИПОГРАФИКА</span>
+        <div class="typo-cols">
+          <div>
+            <div class="typo-big" style="font-family:'Inter',sans-serif;">Inter</div>
+            <div style="font-size:11px; opacity:0.75;">Жирное</div>
+            <div class="typo-sample" style="font-family:'Inter',sans-serif; font-weight:600;">
+              Заголовок<br>
+              Aa Bb Cc Dd Ee Ff Gg<br>
+              0123456789
+            </div>
+          </div>
+          <div>
+            <div class="typo-big" style="font-family:'DM Sans',sans-serif; font-weight:500;">DM Sans</div>
+            <div style="font-size:11px; opacity:0.75;">Обычное</div>
+            <div class="typo-sample">
+              Основной текст<br>
+              Aa Bb Cc Dd Ee Ff Gg<br>
+              0123456789
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MIDDLE ROW: 1. BUTTONS, 2. INPUTS, 3. TOGGLES/CHECKBOXES + 4. SLIDER -->
+    <div class="mid-controls-grid">
+
+      <!-- 1. Buttons -->
+      <div class="glass-box light">
+        <span class="section-label">1. КНОПКИ</span>
+        <div class="btn-matrix">
+          <div></div>
+          <div class="matrix-head">По умолчанию</div>
+          <div class="matrix-head">Наведение</div>
+          <div class="matrix-head">Нажатие</div>
+          <div class="matrix-head">Неактивна</div>
+
+          <div class="matrix-row-label">Primary<small>(основная)</small></div>
+          <button class="m-btn primary">Начать</button>
+          <button class="m-btn primary hover">Начать</button>
+          <button class="m-btn primary active">Начать</button>
+          <button class="m-btn primary disabled">Начать</button>
+
+          <div class="matrix-row-label">Secondary<small>(вторичная)</small></div>
+          <button class="m-btn secondary">Продолжить</button>
+          <button class="m-btn secondary hover">Продолжить</button>
+          <button class="m-btn secondary active">Продолжить</button>
+          <button class="m-btn secondary disabled">Продолжить</button>
+
+          <div class="matrix-row-label">Ghost<small>(текстовая)</small></div>
+          <button class="m-btn ghost">Подробнее</button>
+          <button class="m-btn ghost hover">Подробнее</button>
+          <button class="m-btn ghost active">Подробнее</button>
+          <button class="m-btn ghost disabled">Подробнее</button>
+
+          <div class="matrix-row-label">Icon Button<small>(иконка)</small></div>
+          <button class="icon-circle-btn">+</button>
+          <button class="icon-circle-btn">+</button>
+          <button class="icon-circle-btn dark">+</button>
+          <button class="icon-circle-btn disabled">+</button>
+        </div>
+      </div>
+
+      <!-- 2. Input Fields -->
+      <div class="glass-box">
+        <span class="section-label">2. ПОЛЯ ВВОДА</span>
+        <div class="input-stack">
+          <div class="field-group">
+            <label>По умолчанию</label>
+            <div class="glass-input-wrap">
+              <span>✉</span>
+              <input type="email" placeholder="Электронная почта" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Активное</label>
+            <div class="glass-input-wrap focused">
+              <span>✉</span>
+              <input type="email" value="anna@example.com" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Пароль</label>
+            <div class="glass-input-wrap">
+              <span>🔒</span>
+              <input type="password" placeholder="Пароль" />
+              <span>👁</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Заполненное</label>
+            <div class="glass-input-wrap">
+              <span>🔒</span>
+              <input type="password" value="12345678" />
+              <span>👁</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Ошибка</label>
+            <div class="glass-input-wrap error">
+              <span>✉</span>
+              <input type="text" value="anna@example com" />
+            </div>
+            <div class="error-hint">Введите корректный email</div>
+          </div>
+
+          <div class="field-group">
+            <label>Текстовое поле</label>
+            <div class="glass-input-wrap" style="align-items:flex-end;">
+              <textarea class="glass-textarea" id="moodNote" rows="2" maxlength="120" placeholder="Как ты себя чувствуешь?"></textarea>
+              <span id="charCount" style="font-size:10px; opacity:0.75;">0/120</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Toggles, Checkboxes, Radios + 4. Slider -->
+      <div class="right-stack-col">
+        <div class="glass-box dark">
+          <span class="section-label">3. ПЕРЕКЛЮЧАТЕЛИ И ЧЕКБОКСЫ</span>
+
+          <div class="toggle-row">
+            <span>Переключатель</span>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div class="switch on" onclick="this.classList.toggle('on')"></div>
+              <div class="switch" onclick="this.classList.toggle('on')"></div>
+            </div>
+          </div>
+
+          <div style="font-size:11px; opacity:0.8; margin:10px 0 6px;">Чекбокс</div>
+          <label class="check-label"><input type="checkbox" checked /> Получать напоминания</label>
+          <label class="check-label"><input type="checkbox" /> Звуки природы</label>
+
+          <div style="font-size:11px; opacity:0.8; margin:12px 0 6px;">Радиокнопки</div>
+          <label class="check-label"><input type="radio" name="medType" checked /> Утреннее спокойствие</label>
+          <label class="check-label"><input type="radio" name="medType" /> Вечернее расслабление</label>
+          <label class="check-label"><input type="radio" name="medType" /> Глубокий сон</label>
+        </div>
+
+        <div class="glass-box dark slider-wrap">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="section-label" style="margin:0;">4. СЛАЙДЕР</span>
+            <span id="sliderVal" style="font-size:12px; font-weight:700;">10 мин</span>
+          </div>
+          <input type="range" id="timeSlider" min="5" max="20" step="5" value="10" />
+          <div class="slider-ticks">
+            <span>5</span><span>10</span><span>15</span><span>20</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOWER ROW: 5. CARDS + 6. MOOD RATING + 7. CHIPS -->
+    <div class="lower-cards-grid">
+
+      <!-- 5. Cards -->
+      <div class="glass-box">
+        <span class="section-label">5. КАРТОЧКИ</span>
+        <div class="meditation-cards-3">
+          <!-- Morning Calm Card -->
+          <div class="med-card mist-lake">
+            <div style="font-size:11px; font-weight:600; color:var(--slate-dark);">Медитация</div>
+            <div>
+              <div style="font-size:14px; font-weight:700; line-height:1.25;">Утреннее спокойствие</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                <span style="font-size:11px; opacity:0.85;">10 мин</span>
+                <div class="play-circle" onclick="alert('Запуск медитации: Утреннее спокойствие')">▶</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Card -->
+          <div class="med-card progress-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:11px;">
+                <span>Прогресс</span>
+                <span style="opacity:0.75;">Неделя ▾</span>
+              </div>
+              <div style="font-size:26px; font-weight:700; margin-top:4px;">12 <span style="font-size:11px; font-weight:400;">дней подряд</span></div>
+            </div>
+
+            <div class="mini-bars">
+              <span style="height:40%;"></span>
+              <span class="tall" style="height:75%;"></span>
+              <span style="height:55%;"></span>
+              <span class="tall" style="height:90%;"></span>
+              <span style="height:60%;"></span>
+              <span class="tall" style="height:82%;"></span>
+              <span style="height:48%;"></span>
+            </div>
+
+            <div style="font-size:10px; line-height:1.35; opacity:0.85; background:rgba(255,255,255,0.14); padding:8px; border-radius:10px;">
+              Маленькие шаги каждый день приводят к большим изменениям
+            </div>
+          </div>
+
+          <!-- Sleep Stories Stack -->
+          <div class="sleep-stack">
+            <div style="font-size:11px; font-weight:600;">Истории для сна</div>
+            <div class="sleep-card">
+              <div style="font-size:12px; font-weight:700;">Звуки океана</div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:10.5px; opacity:0.8;">35 мин</span>
+                <div class="play-circle" onclick="alert('Звуки океана — 35 мин')">▶</div>
+              </div>
+            </div>
+            <div class="sleep-card" style="background:linear-gradient(145deg, rgba(35,48,56,0.85), rgba(94,139,126,0.55));">
+              <div style="font-size:12px; font-weight:700;">Ночной остров</div>
+              <span style="font-size:10px; opacity:0.75;">25 мин • Сказка</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Mood Rating + 7. Chips -->
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div class="glass-box">
+          <span class="section-label">6. КОМПОНЕНТ ОЦЕНКИ НАСТРОЕНИЯ</span>
+          <div class="mood-row">
+            <span style="font-size:12px; opacity:0.9;">Как ты себя чувствуешь?</span>
+            <div class="mood-faces" id="moodFaces">
+              <div class="mood-item selected" onclick="selectMood(this)">
+                <div class="mood-circle">😊</div>
+                <span style="font-size:10.5px;">Отлично</span>
+              </div>
+              <div class="mood-item" onclick="selectMood(this)">
+                <div class="mood-circle">🙂</div>
+                <span style="font-size:10.5px;">Хорошо</span>
+              </div>
+              <div class="mood-item" onclick="selectMood(this)">
+                <div class="mood-circle">😐</div>
+                <span style="font-size:10.5px;">Нормально</span>
+              </div>
+              <div class="mood-item" onclick="selectMood(this)">
+                <div class="mood-circle">😕</div>
+                <span style="font-size:10.5px;">Так себе</span>
+              </div>
+              <div class="mood-item" onclick="selectMood(this)">
+                <div class="mood-circle">☹️</div>
+                <span style="font-size:10.5px;">Плохо</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-box">
+          <span class="section-label">7. ЧИПЫ (ТЕГИ)</span>
+          <div class="chips-row" id="chipContainer">
+            <button class="chip-tag active" onclick="toggleChip(this)">Все</button>
+            <button class="chip-tag" onclick="toggleChip(this)">Медитации</button>
+            <button class="chip-tag" onclick="toggleChip(this)">Сон</button>
+            <button class="chip-tag" onclick="toggleChip(this)">Дыхание</button>
+            <button class="chip-tag" onclick="toggleChip(this)">Музыка</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 8 & 9: NAVIGATION & ICONS -->
+    <div class="nav-icons-grid">
+      <div class="glass-box">
+        <span class="section-label">8. НАВИГАЦИЯ</span>
+        <div class="nav-subgrid">
+          <div>
+            <div style="font-size:10.5px; opacity:0.8; margin-bottom:6px;">Нижняя навигация</div>
+            <div class="bottom-nav-pill">
+              <div>🏠<br>Главная</div>
+              <div>🧘<br>Медитация</div>
+              <div>🌙<br>Сон</div>
+              <div>👤<br>Профиль</div>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:10.5px; opacity:0.8; margin-bottom:6px;">Шаги (прогресс)</div>
+            <div class="stepper-dots">
+              <div><div class="step-bubble done">1</div>Выбор</div>
+              <div><div class="step-bubble">2</div>Длительность</div>
+              <div><div class="step-bubble">3</div>Итог</div>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:10.5px; opacity:0.8; margin-bottom:6px;">Вкладки</div>
+            <div style="display:flex; gap:8px; font-size:11.5px;">
+              <span style="border-bottom:2px solid #fff; padding-bottom:3px; font-weight:700;">Все</span>
+              <span style="opacity:0.75;">Мои</span>
+              <span style="opacity:0.75;">♡ Избранное</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-box">
+        <span class="section-label">9. ИКОНКИ</span>
+        <div class="icons-grid-15">
+          <div class="icon-cell"><span>🏠</span>Главная</div>
+          <div class="icon-cell"><span>🧘</span>Медитация</div>
+          <div class="icon-cell"><span>🌙</span>Сон</div>
+          <div class="icon-cell"><span>👤</span>Профиль</div>
+          <div class="icon-cell"><span>⚙️</span>Настройки</div>
+          <div class="icon-cell"><span>🔍</span>Поиск</div>
+          <div class="icon-cell"><span>♡</span>Избранное</div>
+          <div class="icon-cell"><span>↗</span>Поделиться</div>
+          <div class="icon-cell"><span>🔔</span>Напоминания</div>
+          <div class="icon-cell"><span>📊</span>Статистика</div>
+          <div class="icon-cell"><span>🎵</span>Музыка</div>
+          <div class="icon-cell"><span>🌬️</span>Дыхание</div>
+          <div class="icon-cell"><span>🌿</span>Природа</div>
+          <div class="icon-cell"><span>✕</span>Закрыть</div>
+          <div class="icon-cell"><span>‹</span>Назад</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 10 & 13: MODALS & ILLUSTRATIONS -->
+    <div class="modals-illus-grid">
+      <!-- 10. Modals -->
+      <div class="glass-box">
+        <span class="section-label">10. МОДАЛЬНЫЕ ОКНА</span>
+        <div class="modals-3">
+          <div class="modal-card">
+            <div class="modal-icon">✓</div>
+            <div>
+              <div style="font-size:13px; font-weight:700;">Отличная работа!</div>
+              <div style="font-size:10.5px; opacity:0.8; margin-top:4px;">Ты завершил сессию медитации</div>
+            </div>
+            <div>
+              <button class="m-btn primary" style="width:100%;">Продолжить</button>
+              <div style="font-size:10.5px; opacity:0.75; margin-top:6px; cursor:pointer;">Поделиться</div>
+            </div>
+          </div>
+
+          <div class="modal-card">
+            <div class="modal-icon">🔔</div>
+            <div>
+              <div style="font-size:13px; font-weight:700;">Напоминание</div>
+              <div style="font-size:10.5px; opacity:0.8; margin-top:4px;">Не забудь сделать паузу и подышать</div>
+            </div>
+            <div>
+              <button class="m-btn primary" style="width:100%;">Включить</button>
+              <div style="font-size:10.5px; opacity:0.75; margin-top:6px; cursor:pointer;">Не сейчас</div>
+            </div>
+          </div>
+
+          <div class="modal-card">
+            <div style="font-size:12px; font-weight:700;">Выбери длительность</div>
+            <div style="display:flex; flex-direction:column; gap:4px;" id="durationList">
+              <div class="duration-opt" onclick="selectDuration(this)">5 минут</div>
+              <div class="duration-opt active" onclick="selectDuration(this)">10 минут</div>
+              <div class="duration-opt" onclick="selectDuration(this)">15 минут</div>
+              <div class="duration-opt" onclick="selectDuration(this)">20 минут</div>
+            </div>
+            <button class="m-btn primary" style="width:100%;">Готово</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 13. Illustrations -->
+      <div class="glass-box">
+        <span class="section-label">13. ИЛЛЮСТРАЦИИ</span>
+        <div class="illus-4">
+          <!-- Meditation Character SVG -->
+          <div class="illus-card" style="background:linear-gradient(180deg, #b8d3cf, #648f85);">
+            <svg viewBox="0 0 100 130" width="90" height="120">
+              <circle cx="50" cy="40" r="14" fill="#f7d6c4"/>
+              <path d="M35 38c0-10 30-10 30 0v14H35z" fill="#2f3e46"/>
+              <path d="M26 95c0-18 48-18 48 0v25H26z" fill="#8cb5ab"/>
+              <path d="M38 78l12 8 12-8" fill="none" stroke="#f7d6c4" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Sunset Hills SVG -->
+          <div class="illus-card" style="background:linear-gradient(180deg, #f3c8c0, #9dbbc4);">
+            <svg viewBox="0 0 100 130" width="100%" height="100%">
+              <circle cx="50" cy="52" r="16" fill="#fff3e6" opacity="0.85"/>
+              <path d="M0 95 Q30 70 60 88 T100 80 L100 130 L0 130 Z" fill="#5e8b7e"/>
+              <path d="M0 108 Q45 85 100 102 L100 130 L0 130 Z" fill="#2f3e46"/>
+            </svg>
+          </div>
+
+          <!-- Botanical Leaves SVG -->
+          <div class="illus-card" style="background:linear-gradient(180deg, #f7d9d4, #e5b7b0);">
+            <svg viewBox="0 0 100 130" width="90" height="120">
+              <path d="M50 115V35" stroke="#4f796d" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="36" cy="55" rx="14" ry="7" transform="rotate(-25 36 55)" fill="#5e8b7e"/>
+              <ellipse cx="64" cy="48" rx="14" ry="7" transform="rotate(25 64 48)" fill="#5e8b7e"/>
+              <ellipse cx="35" cy="80" rx="15" ry="7" transform="rotate(-20 35 80)" fill="#4f796d"/>
+              <ellipse cx="65" cy="75" rx="15" ry="7" transform="rotate(20 65 75)" fill="#4f796d"/>
+            </svg>
+          </div>
+
+          <!-- Zen Cairn Stones SVG -->
+          <div class="illus-card" style="background:linear-gradient(180deg, #dce6e5, #8fa9a5);">
+            <svg viewBox="0 0 100 130" width="90" height="120">
+              <ellipse cx="50" cy="102" rx="26" ry="10" fill="#4f666c"/>
+              <ellipse cx="50" cy="84" rx="20" ry="9" fill="#6d878d"/>
+              <ellipse cx="50" cy="68" rx="15" ry="7.5" fill="#8fa8ae"/>
+              <ellipse cx="50" cy="54" rx="10" ry="6" fill="#b4c8cc"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 11 & 12: BADGES & PROGRESS BAR -->
+    <div class="badges-progress-row">
+      <div class="glass-box" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <span class="section-label" style="margin:0;">11. БЕЙДЖИ</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="badge-pill">Новое</span>
+          <span class="badge-pill pink">Популярное</span>
+          <span class="badge-pill">Рекомендуем</span>
+          <span class="badge-pill">12</span>
+        </div>
+      </div>
+
+      <div class="glass-box" style="display:flex; align-items:center; gap:16px;">
+        <span class="section-label" style="margin:0; white-space:nowrap;">12. ПОЛОСА ПРОГРЕССА</span>
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+        <span style="font-size:11.5px; font-weight:600; white-space:nowrap;">5 / 15 мин</span>
+      </div>
+    </div>
+
+    <!-- BOTTOM VALUE PILLARS FOOTER -->
+    <div class="glass-box dark footer-pillars">
+      <div class="pillar-item"><span>🪷</span><div><strong>Спокойствие и баланс</strong></div></div>
+      <div class="pillar-item"><span>☀️</span><div><strong>Фокус и осознанность</strong></div></div>
+      <div class="pillar-item"><span>💚</span><div><strong>Благополучие</strong><br><small style="opacity:0.75;">Ментальное здоровье</small></div></div>
+      <div class="pillar-item"><span>🍃</span><div><strong>Простота</strong><br><small style="opacity:0.75;">Простота и ясность</small></div></div>
+      <div class="pillar-item"><span>🌿</span><div><strong>Вдохновлено природой</strong></div></div>
+    </div>
+
+  </div>
+
+  <script>
+    // Copy color hex on swatch click
+    function copyHex(hex) {
+      navigator.clipboard?.writeText(hex);
+      alert('Скопирован цвет: ' + hex);
+    }
+
+    // Live character counter for textarea
+    const moodNote = document.getElementById('moodNote');
+    const charCount = document.getElementById('charCount');
+    moodNote.addEventListener('input', () => {
+      charCount.textContent = `${moodNote.value.length}/120`;
+    });
+
+    // Live slider duration display
+    const timeSlider = document.getElementById('timeSlider');
+    const sliderVal = document.getElementById('sliderVal');
+    timeSlider.addEventListener('input', () => {
+      sliderVal.textContent = `${timeSlider.value} мин`;
+    });
+
+    // Interactive mood selector
+    function selectMood(el) {
+      document.querySelectorAll('.mood-item').forEach(m => m.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    // Interactive filter chips
+    function toggleChip(el) {
+      document.querySelectorAll('.chip-tag').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    // Modal duration option selector
+    function selectDuration(el) {
+      document.querySelectorAll('.duration-opt').forEach(d => d.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>

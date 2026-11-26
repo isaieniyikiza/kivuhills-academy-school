@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "year": "2025-2026",
+        "start_date": "2025-09-09",
+        "end_date": "2026-09-09",
+        "terms": [
+            {
+                "id": "term1",
+                "name": "Term 1",
+                "active": true
+            },
+            {
+                "id": "term2",
+                "name": "Term 2",
+                "active": false
+            },
+            {
+                "id": "term3",
+                "name": "Term 3",
+                "active": false
+            }
+        ],
+        "created_at": "2026-11-26 15:35:12"
+    }
+]

@@ -1,0 +1,33 @@
+========================================
+DATE: 2026-08-25 15:23:02
+STUDENT ID: 10
+STUDENT NAME: GASABATO EMMANUEL
+STUDENT CODE: NYCYN009
+ASSESSMENT ID: 9
+ASSESSMENT NAME: Geograph  assesment
+TOTAL MARKS: 0 / 25 (0%)
+CORRECT ANSWERS: 0/5 (5 Marks per question)
+----------------------------------------
+DETAILED ANSWERS:
+  Question 19: Selected Option 0
+  Question 20: Selected Option 0
+  Question 21: Selected Option 0
+  Question 22: Selected Option 0
+  Question 23: Selected Option 0
+========================================
+
+========================================
+DATE: 2026-08-25 15:29:33
+STUDENT ID: 10
+STUDENT NAME: GASABATO EMMANUEL
+STUDENT CODE: NYCYN009
+ASSESSMENT ID: 10
+ASSESSMENT NAME: HISTORY ASSESMENT
+TOTAL MARKS: 0 / 10 (0%)
+CORRECT ANSWERS: 0/2 (5 Marks per question)
+----------------------------------------
+DETAILED ANSWERS:
+  Question 24: Selected Option 0
+  Question 25: Selected Option 0
+========================================
+
